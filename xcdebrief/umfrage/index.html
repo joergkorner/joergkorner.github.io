@@ -418,7 +418,7 @@ $(&#x27;note&#x27;).textContent=(a.warnings.length?&#x27;⚠ &#x27;+a.warnings.j
 function build(){
 $(&#x27;controls&#x27;).replaceChildren();
 groups.forEach(([title,...rows],i)=&gt;{
-let d=document.createElement(&#x27;details&#x27;);d.open=i&lt;2;d.innerHTML=&#x27;&lt;summary&gt;&#x27;+title+&#x27;&lt;/summary&gt;&#x27;;
+let d=document.createElement(&#x27;details&#x27;);d.open=false;d.innerHTML=&#x27;&lt;summary&gt;&#x27;+title+&#x27;&lt;/summary&gt;&#x27;;
 if(!i){
 const lensSelect=select([&#x27;CIL207 · 220° / Ø 4 mm&#x27;,&#x27;Vergleich · 195°&#x27;,&#x27;Vergleich · 180°&#x27;,&#x27;Vergleich · 160°&#x27;],j=&gt;{f=[220,195,180,160][j];update()},&#x27;Objektiv&#x27;);lensSelect.selectedIndex=lenses.indexOf(f);d.append(lensSelect);
 let div=document.createElement(&#x27;div&#x27;);div.className=&#x27;buttons&#x27;;div.style.marginTop=&#x27;10px&#x27;;
