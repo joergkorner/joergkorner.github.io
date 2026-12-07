@@ -1,0 +1,371 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XCDebrief · Camera simulator</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f3;color:#183043;font:15px/1.45 system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:24px}header,.row,label{display:flex;align-items:center;justify-content:space-between;gap:10px}header{margin-bottom:20px;flex-wrap:wrap}h1{font-size:clamp(21px,3vw,32px);letter-spacing:-1px;margin:3px 0}small,b,summary{font-weight:650}small{letter-spacing:1.6px;color:#007668}button,select{border:1px solid #c1cfd2;background:white;color:#183043;border-radius:8px;font:inherit;padding:8px 12px;cursor:pointer}button:hover{background:#deeeec}.layout{display:grid;grid-template-columns:1.45fr 1fr;gap:18px;align-items:start}article,aside,footer{border-radius:16px;background:white;overflow:hidden}article{position:sticky;top:10px}.view{background:#102334;color:#fff;padding:15px 20px;text-align:center}.view .row{color:#a7c2d3;font-size:13px}canvas{width:min(100%,56vh);display:block;margin:10px auto;aspect-ratio:1}.stats{display:grid;grid-template-columns:repeat(3,1fr);padding:16px;gap:8px;text-align:center;font-size:13px}.stats b{display:block;font-size:20px;font-variant-numeric:tabular-nums}aside{padding:5px 18px}details{padding:13px 0;border-bottom:1px solid #dde5e8}summary{cursor:pointer;font-size:16px}label{margin:11px 0 0;font-size:14px}output{color:#007568;font-variant-numeric:tabular-nums;font-weight:600}input{width:100%;margin:3px 0;accent-color:#007e74}p{margin:10px 0}select{width:100%;margin-top:10px}footer{padding:5px 20px;margin-top:18px}a{color:#006e69}#note{padding:0 18px 15px;color:#536776;font-size:13px}#info{color:#b3cbd7;font-size:13px}.buttons{display:flex;gap:6px;flex-wrap:wrap}.buttons button{font-size:14px}aside p{color:#596c78;font-size:13px}@media(max-width:760px){main{padding:10px}.layout{display:block}article{position:static;margin-bottom:12px}canvas{width:min(100%,48vh)}.stats b{font-size:17px}}
+.buttons button[aria-pressed=true]{color:white;background:#006e68;border-color:#006e68}
+#orient{display:flex;align-items:center;justify-content:space-between;gap:5px;color:#e3eff5;font-size:13px}
+#flip{font-size:12px;color:#e3eff5;background:#20394b;border-color:#567083;padding:5px 9px}
+#mount{background:#f1f6f8;border-radius:12px;padding:12px;margin:10px 0;font-size:14px}
+#mount p{color:#324e60;margin:6px 0}#mount b,#occlusion{display:block}
+#sectionView{width:100%;display:block;background:#fff;border-radius:8px;margin:8px auto}
+#guide{font-size:12px;color:#475e70}#mount details{border:0;padding:5px 0}
+#mount summary{font-size:14px}#mount select{margin:0 0 9px;font-size:14px}
+#mount [hidden]{display:none}#mount input[type=checkbox]{width:auto}
+#mount label{font-size:13px}#mount output{white-space:nowrap}
+article{max-height:calc(100vh - 20px);overflow:auto} @media(max-width:760px){article{max-height:none}}
+#take{background:#006e68;color:white;border-color:#006e68;font-weight:650}
+#take:hover{background:#00524d}.takebar{padding:12px 0;text-align:center}
+</style>
+<main><header><div><small>XCDEBRIEF &nbsp; / &nbsp; OPTICS LAB</small><h1>Zeolite 2 GT <span style="color:#68808d">ML</span> · <span id="profileName">Submarine</span></h1>Move the camera to see what the lens captures</div><div class="buttons"><button id="reset">Reset</button><button id="save">Save PNG</button></div></header>
+<div class="layout"><article><div class="view"><div class="row"><b>Fisheye · 512 × 512 px</b><span id="lens"></span></div>
+<canvas id="image" width="512" height="512"></canvas><div id="orient"><b id="edgeL"></b><button id="flip">Mirror view</button><b id="edgeR"></b></div><div id="info"></div></div>
+<div class="stats" id="stats"></div><div id="note"></div></article>
+<aside id="controls"></aside></div>
+<footer><details><summary>Geometry, assumptions and sources</summary>
+<p>The origin lies halfway between the two suspension points. Left and right refer to the pilot. Positive coordinates point right, forward and up. In front view, the pilot’s left hand appears on the right. Mirroring only changes the displayed view and PNG export. With the camera pointing straight up, the top of the image points forward. Tilt is measured from vertical towards the pilot. Each pixel shows the closest visible surface in the 3D model. Wing width spans the visible canopy pixels. Hand areas count visible pixels, including partial views.</p>
+<p><b>Wing.</b> <a href="https://flyozone.com/paragliders/de/products/gliders/zeolite-2-gt">Ozone</a> gives 71 cells, a flat span of 12.6 m, a projected span of 9.9 m, a chord of 2.33 m and flat and projected areas of 23.5 and 19.8 m² for size ML. A circular arc approximates the canopy using both spans. Chord tapers towards the tips. Sweep is estimated. The model approximates the surface area and internal profile.</p>
+<p><a href="https://para-test.com/storage/app/media/certificates/ozone-gliders-ltd/glider/zeolite-2-gt/ml/Measurement_Zeolite2_GT_MLp.pdf">Air Turquoise PG_2245.2023</a> reports 7.663 m for A1 and 6.745 m for A13, including the riser and connector. A1 is modelled as a straight line to an idealised central point. Exact attachments, line cascades and sag are unknown. A13 is a comparison only and may end short of the tip. Lines are thickened for visibility. Risers are simplified bundles.</p>
+<p><b>Harness.</b> The <a href="https://para-test.com/storage/app/media/certificates/ozone-gliders-ltd/glider/zeolite-2-gt/ml/2023-08-10_Zeolite2_GT_ML_en.pdf">flight test</a> used 44 and 48 cm spacing at 43 cm height. The default is their midpoint, 46 cm. The <a href="https://flyozone.com/paragliders/products/harnesses/submarine">enclosed fairing</a> is an opaque ellipsoid with the helmet and arms outside. Body dimensions, hand positions, fairing shape, upper riser spacing and camera location are estimates. The elbow model uses 32 and 35 cm segments. Both hands are orange. Some settings are physically unrealistic.</p>
+<p><b>Flight decks.</b> Dimensions are adjustable estimates. The <a href="https://flyozone.com/paragliders/products/harnesses/submarine">Submarine</a> has integrated instrument access. The external load-bearing area is unknown. The <a href="https://flyozone.com/paragliders/products/harnesses/sublite">Sublite</a> model uses a removable horizontal hook-and-loop panel without a visor. The Genie Race 5 wedge angles of 69° and 30° are photo estimates. The exact carabiner position and dimensions cannot be inferred from the photo. Adjust the visor and inaccessible strip independently. The attachment surface faces the pilot.</p>
+<p><b>Clearance.</b> The profile shows the harness centreline. The orange line measures vertical clearance at the actual lens position. The visor cannot support the camera. The dashed line checks a thin straight rod to the nearest usable fastening point in plan view. Extra height equals the rise from that point minus the vertical distance from the camera base to the lens at the selected tilt. Horizontal distance includes lateral offset. The model does not determine support area, bending, housing clearance or mechanical strength.</p>
+<p><b>Obstruction.</b> The visor is an opaque plane spanning the flight deck. A wing pixel counts as hidden if the ray hits the visor before the otherwise visible wing. The percentage refers to projected pixels at the same camera position, rather than fabric area.</p>
+<p><b>Optical reference.</b> The model assumes the full field of a 2,048 × 2,048 <a href="https://www.ovt.com/products/os04e10/">OS04E10</a> sensor with 2 µm pixels scaled to 512 × 512. The <a href="https://media.digikey.com/pdf/Data%20Sheets/Commonlands%20PDFs/CIL207-F1.9-M12A650%20Drawing.pdf">CIL207 drawing</a> gives 118° at 2 mm, 162° at 3 mm and 220° at 4 mm. Intermediate angles use linear interpolation. Other lenses use ideal equidistant projection with the same image circle. Lens alignment, holder, window, housing and optical errors are omitted. This is a visibility study only. It does not establish safe mounting or flight suitability.</p>
+</details></footer></main>
+<script>
+'use strict';
+const D=Math.PI/180, {sin,cos,sqrt,abs,hypot,min,max,atan2,PI}=Math;
+const defaultTilt=65;
+const groups=[
+['Camera',['x','Lateral offset',-40,40,0],['y','Forward of suspension',-15,60,16],['z','Height above suspension',-15,55,19],['tilt','Tilt towards pilot',-30,80,defaultTilt,'°']],
+['Hands and arms',['lh','Left hand height',-30,65,30],['rh','Right hand height',-30,65,30],['hx','Hand spacing',30,110,70],['hy','Hands forward of suspension',-35,25,-9],['sy','Shoulders forward of suspension',-50,-10,-32],['sz','Shoulder height',-20,30,3]],
+['Submarine · Fairing and risers',['w','Lower riser spacing',36,56,46],['top','Upper riser spacing',40,76,58],['width','Fairing width',40,75,54],['head','Helmet centre forward of suspension',-60,-15,-41],['hz','Helmet centre above suspension',0,45,22]],
+['Wing · Zeolite 2 GT ML',['len','A1 including riser',690,840,766.3,' cm',0.1],['sweep','Tip sweep',0,160,78],['pitch','Forward surge',-45,45,0,'°'],['roll','Swing to the right',-45,45,0,'°']]];
+const deckRows=[
+ ['body','Base to lens · vertical',0,12,3,' cm',.5],
+ ['h','Fairing crown',-5,32,16,' cm',.5],
+ ['lightH','Fairing below flight deck',-5,32,13,' cm',.5],
+ ['pad','Fastening pad depth',8,38,22],
+ ['padRise','Deck above fairing',.5,10,3,' cm',.5],
+ ['deckWidth','Flight deck width',15,40,32],
+ ['edgeY','Top edge forward of suspension',0,35,8,' cm',.5],
+ ['edgeZ','Top edge height',0,30,8,' cm',.5],
+ ['panel','Fastening panel length',9,23,12],
+ ['face','Panel angle from horizontal',40,85,69,'°'],
+ ['slope','Top surface slope',20,60,30,'°'],
+ ['lip','Overhang towards pilot',.5,12,4,' cm',.5],
+ ['lipAngle','Visor angle towards pilot',-15,40,0,'°'],
+ ['reserve','Inaccessible upper strip',0,8,3,' cm',.5]];
+const init=()=>({profile:0,shade:true,...Object.fromEntries([...groups.flatMap(g=>g.slice(1)),...deckRows].map(a=>[a[0],a[4]]))});
+function angleAt(r,f){return D*(f===220?(r<125?r*59/125:r<187.5?59+(r-125)*22/62.5:81+(r-187.5)*29/62.5):r*f/500)}
+
+const add=(a,b)=>a.map((v,i)=>v+b[i]), mul=(a,s)=>a.map(v=>v*s),sub=(a,b)=>add(a,mul(b,-1)),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),unit=a=>mul(a,1/(hypot(...a)||1));
+function radius(t,f){return f===220?(t<=59?t*125/59:t<=81?125+(t-59)*62.5/22:187.5+(t-81)*62.5/29):500*t/f}
+// Coordinates in cm. The peak is the top of the pilot-facing instrument panel.
+function cockpit(p){
+ const wedge=p.profile===1, alpha=p.face*D, rear=p.edgeY-p.panel*cos(alpha),
+ base=p.edgeZ-p.panel*sin(alpha), nose=p.edgeY+(p.edgeZ-base)/Math.tan(p.slope*D),
+ crown=wedge?base:p.profile===2?p.lightH:p.h, half=p.deckWidth/2,
+ lip=wedge&&p.shade?p.lip:0, slope=Math.tan(p.lipAngle*D);
+ const skin=(x,y)=>{
+  let k=1-(x/(p.width/2))**2-((y-12)/100)**2;
+  return k<0?null:crown-34+34*sqrt(k)
+ };
+ const top=(x,y)=>{
+  if(p.profile===2&&abs(x)<=half&&y>=0&&y<=p.pad)return p.lightH+p.padRise;
+  if(wedge&&abs(x)<=half&&y>=rear&&y<=nose)
+   return p.edgeZ-(y<=p.edgeY?(p.edgeY-y)*Math.tan(alpha):(y-p.edgeY)*Math.tan(p.slope*D));
+  return skin(x,y)
+ };
+ const lipHeight=y=>p.edgeZ+(p.edgeY-y)*slope;
+ const under=(x,y)=>lip>0&&abs(x)<=half&&y>=p.edgeY-lip&&y<=p.edgeY;
+ const surface=top(p.x,p.y),gap=surface===null?null:p.z-surface;
+ const inside=gap!==null&&gap< -1e-6;
+ const clip=(v,a,b)=>max(a,min(b,v));
+ // Closest base in plan view. The top strip under the hood is reserved.
+ const bx=clip(p.x,-half,half);
+ const by=wedge?clip(p.y,rear,p.edgeY-min(p.panel,lip?p.reserve:0)*cos(alpha)):clip(p.y,0,p.pad);
+ const bz=top(bx,by), offset=hypot(p.x-bx,p.y-by), rise=p.z-bz-p.body;
+ const onLip=under(p.x,p.y)&&abs(p.z-lipHeight(p.y))<.01;
+ // Check straight segment from the selected base to the lens.
+ let blocked=false;
+ for(let j=1;j<100;j++){
+  let t=j/100,z=bz+t*(p.z-bz),v=top(bx+t*(p.x-bx),by+t*(p.y-by));
+  if(v!==null&&v>z+.01){blocked=true;break}
+ }
+ let den=p.z-bz+(p.y-by)*slope,t=(lipHeight(by)-bz)/den;
+ if(t>0&&t<=1&&under(bx+t*(p.x-bx),by+t*(p.y-by)))blocked=true;
+ return {wedge,alpha,rear,base,nose,crown,half,lip,slope,skin,top,under,lipHeight,surface,gap,inside,bx,by,bz,offset,rise,blocked,onLip};
+}
+function model(p,f,N,front=true){
+const img=new Uint8ClampedArray(N*N*4),depth=new Float32Array(N*N).fill(Infinity),id=new Uint8Array(N*N),S=N/512,C=[p.x,p.y,p.z],tilt=p.tilt*D,ct=cos(tilt),st=sin(tilt);
+let warnings=[];
+function pixel(i,col,k=1){let j=i*4;img[j]=(col>>16)*k;img[j+1]=((col>>8)&255)*k;img[j+2]=(col&255)*k;img[j+3]=255}
+for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+let u=(i+.5-N/2)/S,v=(N/2-j-.5)/S,r=hypot(u,v),t=angleAt(r,f),alt=ct*cos(t)+st*sin(t)*v/(r||1);
+pixel(j*N+i,r>250?0x091521:abs(alt)<.005?0xfffef3:alt>0?0xbde3f5:0x839c94,r>250?1:1-.18*abs(alt))}
+function project([x,y,z]){x-=C[0];y-=C[1];z-=C[2];let v=y*ct+z*st,w=z*ct-y*st,l=hypot(x,v),r=radius(atan2(l,w)/D,f)*S/(l||1e-9);return [N/2+(front?-x:x)*r,N/2-v*r,hypot(l,w)]}
+function tri(a,b,c,col,tag){
+let [x,y,z]=a,bx=b[0]-x,by=b[1]-y,cx=c[0]-x,cy=c[1]-y,det=bx*cy-by*cx;
+if(abs(det)<1e-8||max(abs(bx),abs(by),abs(cx),abs(cy))>N*.42)return;
+let x0=max(0,Math.floor(min(x,b[0],c[0]))),x1=min(N-1,max(x,b[0],c[0])),y0=max(0,Math.floor(min(y,b[1],c[1]))),y1=min(N-1,max(y,b[1],c[1]));
+for(let j=y0;j<=y1;j++)for(let i=x0;i<=x1;i++){
+let dx=i+.5-x,dy=j+.5-y,u=(dx*cy-dy*cx)/det,v=(dy*bx-dx*by)/det;
+if(u<0||v<0||u+v>1||(i+.5-N/2)**2+(j+.5-N/2)**2>(250*S)**2)continue;
+let n=j*N+i,d=z+u*(b[2]-z)+v*(c[2]-z);if(d<depth[n]){depth[n]=d;id[n]=tag;pixel(n,col)}}}
+function mesh(m,n,fn,paint,tag=4){
+let prev;for(let i=0;i<=m;i++){let row=[];for(let j=0;j<=n;j++){let a=project(fn(i/m,j/n));row.push(a);if(i&&j){let col=paint(i-1,j-1);tri(a,row[j-1],prev[j-1],col,tag);tri(a,prev[j-1],prev[j],col,tag)}}prev=row}}
+function oval(o,r,color,tag=4,m=32,n=18){
+mesh(m,n,(u,v)=>{u*=2*PI;v=(v-.5)*PI;return add(o,[r[0]*cos(u)*cos(v),r[1]*sin(u)*cos(v),r[2]*sin(v)])},(i,j)=>color[min(2,Math.floor(j/n*3))],tag)}
+function rod(a,b,r,col,n=12){
+let d=sub(b,a),e=unit(d),q=unit(abs(e[2])>.95?[e[2],0,-e[0]]:[-e[1],e[0],0]),t=unit(sub([e[1]*q[2],e[2]*q[0],e[0]*q[1]],[e[2]*q[1],e[0]*q[2],e[1]*q[0]]));
+mesh(r<1?5:12,n,(u,v)=>add(add(a,mul(d,v)),add(mul(q,r*cos(2*PI*u)),mul(t,r*sin(2*PI*u)))),()=>col)}
+let lo=0,hi=PI/2;for(let i=0;i<45;i++){let a=(lo+hi)/2;if(sin(a)/a>990/1260)lo=a;else hi=a}
+const R=630/hi,H=sqrt(p.len**2-(p.w/2)**2-70**2),pitch=p.pitch*D,roll=p.roll*D;
+function swing([x,y,z]){let h=z*cos(pitch)-y*sin(pitch);return [x*cos(roll)+h*sin(roll),y*cos(pitch)+z*sin(pitch),h*cos(roll)-x*sin(roll)]}
+function wing(u,v){let t=2*u-1,c=233*(1-t*t)**.30;return swing([R*sin(t*hi),-p.sweep*t*t+c*(v-.5),H-R*(1-cos(t*hi))])}
+mesh(71*4,16,wing,(i,j)=>j>=14?0x0b5267:j===13?0xf8f5e8:i%4===0?0x13958a:i<12||i>=272?0xf4bf47:0x25bca1,1);
+let deck=cockpit(p),shell=[0,12,deck.crown-34],size=[p.width/2,100,34];
+if(deck.inside)warnings.push('The lens is inside the harness. The view is invalid.');
+if(deck.onLip)warnings.push('The lens is on the visor.');
+oval(shell,size,[0x293952,0x384d64,0x4d667a],4,84,46);
+if(deck.wedge){
+ const {half,rear,nose,top,skin}=deck;
+ for(let [a,b,col] of [[rear,p.edgeY,0x315263],[p.edgeY,nose,0x43576c]]){
+  mesh(56,40,(u,v)=>{let y=a+(b-a)*v;return [(2*u-1)*half,y,top(0,y)]},()=>col);
+  for(let sign of [-1,1])mesh(32,24,(u,v)=>{
+   let y=a+(b-a)*u,z=top(0,y);
+   return [sign*half,y,z+v*(deck.base-34-z)]
+  },()=>0x304557)
+ }
+ for(let y of [rear,nose])mesh(48,20,(u,v)=>[(2*u-1)*half,y,deck.base-34*v],()=>0x304557);
+}
+
+if(p.profile===2){
+ const h=p.lightH+p.padRise,w=deck.half;
+ mesh(64,48,(u,v)=>[(2*u-1)*w,v*p.pad,h],()=>0x344f60);
+ for(let s of [-1,1]){
+  mesh(36,30,(u,v)=>[s*w,p.pad*u,h-v*(34+p.padRise)],()=>0x2a4055);
+  mesh(48,30,(u,v)=>[(2*u-1)*w,s===1?p.pad:0,h-v*(34+p.padRise)],()=>0x304557);
+ }
+}
+oval([0,p.head,p.hz],[13,16,15],[0x17293a,0x304964,0x637e96]);
+oval([0,p.head+10,p.hz],[10,8,9],[0x8b594b,0xc78967,0x274253]);
+for(let s of [-1,1]){
+let a=[s*p.w/2,0,0],b=add(a,swing([s*(p.top-p.w)/2,0,sqrt(49.9**2-((p.top-p.w)/2)**2)]));
+rod(a,b,1,0x263043,24);
+for(let t of [.08,.34,.62,.83,.97])rod(b,wing((1+s*t)/2,.79),.32,0x546e7b,36);
+let shoulder=[s*21,p.sy,p.sz],hand=[s*p.hx/2,p.hy,s<0?p.lh:p.rh],d=sub(hand,shoulder),l=hypot(...d),e=unit(d),g=[s*.48,-.32,-1],q=unit(sub(g,mul(e,dot(e,g)))),m=(l*l+32**2-35**2)/(2*(l||1)),elbow=add(shoulder,add(mul(e,l>67?l/2:m),mul(q,sqrt(max(0,32**2-m*m)))));
+if(l>67||l<3)warnings.push((s<0?'Left hand':'Right hand')+' is beyond arm’s reach.');
+rod(shoulder,elbow,5.8,0x2a3f56);oval(elbow,[5.8,5.8,5.8],[0x2a3f56,0x2a3f56,0x2a3f56]);rod(elbow,hand,4.4,0x42618a);
+oval(hand,[5,5.5,7],[0xdd5723,0xff792e,0xffac59],s<0?2:3)}
+// Test each pixel ray against the finite visor after all other depth tests.
+let before=0,lost=0,shadePixels=0;
+for(let i=0;i<id.length;i++)if(id[i]===1)before++;
+if(deck.lip>0&&!deck.onLip){
+ const numerator=deck.lipHeight(p.y)-p.z;
+ for(let i=0;i<id.length;i++){
+  const u=(i%N+.5-N/2)/S,v=(N/2-Math.floor(i/N)-.5)/S,r=hypot(u,v);
+  if(r>250)continue;
+  const t=angleAt(r,f),k=sin(t)/(r||1),dx=(front?-u:u)*k,
+   dy=ct*v*k-st*cos(t),dz=st*v*k+ct*cos(t),den=dz+deck.slope*dy;
+  if(abs(den)<1e-10)continue;
+  const dist=numerator/den;
+  if(dist<=0||dist>=depth[i])continue;
+  const x=p.x+dist*dx,y=p.y+dist*dy;
+  if(!deck.under(x,y))continue;
+  if(id[i]===1)lost++;
+  shadePixels++;depth[i]=dist;id[i]=4;
+  pixel(i,y-p.edgeY+deck.lip<.25?0xffbc54:0x704a37)
+ }
+}
+let count=[0,0,0,0,0],xmin=N,xmax=-1;
+for(let i=0;i<id.length;i++){count[id[i]]++;if(id[i]===1){xmin=min(xmin,i%N);xmax=max(xmax,i%N)}}
+return {img,deck,before,lost,shadePixels,count,width:max(0,xmax-xmin+1),H,drop:R*(1-cos(hi)),warnings}}
+// UI
+const $=id=>document.getElementById(id);
+let p=init(),f=220,frame=0,onB=false,front=true,activeMount='Fairing';
+const cm=v=>(Math.round(v*10)/10).toFixed(1)+' cm';
+const profileNames=['Submarine','Genie Race 5','Sublite'];
+function mountView(a){
+ const d=a.deck,sub=p.profile===0,light=p.profile===2;
+ $('profileName').textContent=profileNames[p.profile];
+ const valid=!d.inside&&!d.onLip&&(d.gap===null||d.gap>.001);
+ const gap=d.gap===null?'No surface directly below the lens':d.inside?'Lens '+cm(-d.gap)+' inside the outline':'Lens '+cm(d.gap)+' above the surface';
+ const visible=d.lip&&d.under(p.x,p.y)&&p.z<d.lipHeight(p.y);
+ let msg=[];
+ if(d.surface!==null)msg.push('Local top edge at '+cm(d.surface)+' relative to suspension.');
+ if(d.gap!==null&&abs(d.gap)<.001)msg.push('Lens on the surface. The view is invalid.');
+ if(d.onLip)msg.push('The lens intersects the visor.');
+ if(visible)msg.push('The lens is below the visor with '+cm(d.lipHeight(p.y)-p.z)+' of overhead clearance.');
+ if(onB)msg.push('B-riser selected. Deck clearance does not indicate mount height.');
+ else if(sub)msg.push('The fairing has no verified mounting surface. '+(d.gap!==null&&d.gap>=0?'Assuming support directly below, '+(d.gap>p.body?'extra height needed is '+cm(d.gap-p.body)+'.':d.gap<p.body-.05?'clearance falls short by '+cm(p.body-d.gap)+'.':'the estimated camera height fits.'):''));
+
+ else if(valid){
+  if(d.offset>.05)msg.push('Outside the fastening area. Horizontal offset '+cm(d.offset)+'.');
+  if(d.rise>.05)msg.push('Extra height above the pad after allowing for the camera ≈ '+cm(d.rise)+'.');
+  else if(d.rise<-.05)msg.push('Lens '+cm(-d.rise)+' below the direct mounting height.');
+  else if(d.offset<=.05)msg.push('Height fits the assumed direct mount.');
+  if(d.blocked)msg.push('Direct path from pad to lens is blocked.');
+ }
+ $('gap').textContent=gap;
+ $('mountNote').textContent=msg.join(' ');
+ $('occlusion').textContent=!valid?'Invalid view':!d.lip?'No visor in this model':!a.before?'Wing outside the field of view even without the visor.':'Visor blocks '+(100*a.lost/a.before).toFixed(1)+' % of the otherwise visible wing ('+a.lost+' of '+a.before+' px).';
+ $('occlusion').style.color=(!valid||a.lost)?'#a34214':'#006e68';
+ $('gap').style.color=(!valid||visible)?'#a34214':'#183043';
+ const x0=min(-9,p.y-4,d.wedge?d.rear-5:0,d.wedge?p.edgeY-d.lip-3:0),x1=max(39,p.y+5,d.wedge?d.nose+4:p.pad+4);
+ const z0=min(-9,p.z-4,d.crown-4,d.surface===null?0:d.surface-3),z1=max(25,p.z+5,d.wedge?max(p.edgeZ,d.lipHeight(p.edgeY-d.lip))+4:d.crown+p.padRise+5);
+ const k=min(414/(x1-x0),162/(z1-z0)),X=y=>226+(y-(x0+x1)/2)*k,Z=z=>97-(z-(z0+z1)/2)*k;
+ const pt=(y,z)=>X(y)+','+Z(z);
+ let svg='';
+ const line=(y,z,b,c,color,w=2,dash='')=>svg+='<line x1="'+X(y)+'" y1="'+Z(z)+'" x2="'+X(b)+'" y2="'+Z(c)+'" stroke="'+color+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>';
+ const path=(arr,col,fill='none',width=2)=>svg+='<polyline points="'+arr.map(q=>pt(...q)).join(' ')+'" fill="'+fill+'" stroke="'+col+'" stroke-width="'+width+'"/>';
+ const dotAt=(y,z,r,col)=>svg+='<circle cx="'+X(y)+'" cy="'+Z(z)+'" r="'+r+'" fill="'+col+'" stroke="white" stroke-width="1.5"/>';
+ for(let j=Math.ceil(z0/10);j<=z1/10;j++)line(x0,j*10,x1,j*10,'#dce5ea',1);
+ let outline=[];
+ for(let j=0;j<=130;j++){let y=x0+(x1-x0)*j/130;outline.push([y,d.skin(0,y)??z0])}
+ path([[x0,z0-30],...outline,[x1,z0-30]],'#59748b','#c5d5df');
+ if(d.wedge){
+  path([[d.rear,d.base-4],[d.rear,d.base],[p.edgeY,p.edgeZ],[d.nose,d.base],[d.nose,d.base-4]],'#344e66','#91aabe');
+  let end=p.edgeY-(d.lip?p.reserve:0)*cos(d.alpha);
+  line(d.rear,d.base,end,d.top(0,end),'#008875',5);
+  if(d.lip)line(p.edgeY,p.edgeZ,p.edgeY-d.lip,d.lipHeight(p.edgeY-d.lip),'#a24b1a',5)
+ }else if(light){
+  path([[0,p.lightH-3],[0,p.lightH+p.padRise],[p.pad,p.lightH+p.padRise],[p.pad,p.lightH-3]],'#38556b','#94adbb');
+  line(0,p.lightH+p.padRise,p.pad,p.lightH+p.padRise,'#008875',5)
+ }
+ line(x0,0,x1,0,'#516b7c',1,'4 4');line(0,z0,0,z1,'#516b7c',1,'4 4');dotAt(0,0,4,'#203649');
+ if(!onB&&!sub){line(d.by,d.bz,p.y,p.z,d.blocked?'#bd3625':'#166e66',2,'4 3');dotAt(d.by,d.bz,4,'#008875')}
+ if(d.gap!==null){line(p.y,d.surface,p.y,p.z,'#d05315',2);dotAt(p.y,d.surface,3,'#d05315')}
+ line(p.y,p.z,p.y-6*sin(p.tilt*D),p.z+6*cos(p.tilt*D),'#d05315',2);
+ dotAt(p.y,p.z,5,'#f36e20');
+ $('sectionView').innerHTML=svg+'<g font-size="12" fill="#193b50"><text x="10" y="201">← Pilot</text><text x="226" text-anchor="middle" y="201">Side view · cm</text><text x="441" text-anchor="end" y="201">Flight direction →</text></g>';
+ $('guide').textContent='Orange = lens and clearance · Origin = suspension'+(sub?'':' · Green = fastening pad')+(d.lip?' · Brown = visor':'')+(p.x?' · Centre profile, clearance at lens position':'');
+}
+
+function buildDeck(parent){
+ const block=document.createElement('section');block.id='mount';
+ block.innerHTML=`<select id="deckChoice" aria-label="Harness profile"><option value="0">Submarine · enclosed fairing</option><option value="2">Sublite · external pad, no visor</option><option value="1">Genie Race 5 · wedge estimated from photo</option></select>
+ <label id="hoodRow" style="margin:0 0 8px"><span>Include visor</span><input type="checkbox" id="hood"></label>
+ <div class="buttons" id="demoRow" style="margin-bottom:9px"><button id="lowDemo">Below visor</button><button id="highDemo">Above visor</button></div>
+ <div aria-live="polite"><b id="gap"></b><p id="mountNote"></p><b id="occlusion"></b></div>
+ <svg viewBox="0 0 452 210" id="sectionView" role="img" aria-label="Side view of flight deck with lens and clearance"></svg>
+ <div id="guide"></div><details><summary>Adjust dimensions · estimates</summary><div id="deckSliders"></div></details>`;
+ parent.append(block);
+ // The panel is connected after the camera controls have been assembled.
+}
+function bindDeck(){
+ $('deckChoice').value=p.profile;
+ $('deckChoice').onchange=e=>{p.profile=+e.target.value;update()};
+ $('hood').checked=p.shade;
+ for(const [id,sign] of [['lowDemo',-1],['highDemo',1]]){
+  $(id).onclick=()=>{
+   const d=cockpit(p);
+   p.x=0;p.y=Math.round(p.edgeY-d.lip*.75);
+   p.z=min(heightRange[3],max(heightRange[2],Math.round(d.lipHeight(p.y)+3*sign)));
+   update()
+  }
+ }
+ $('hood').onchange=e=>{p.shade=e.target.checked;update()};
+ for(const [key,name,lo,hi,v,u=' cm',step=1] of deckRows){
+  let box=document.createElement('div');box.id='box'+key;
+  box.innerHTML='<label for="'+key+'">'+name+'<output id="o'+key+'"></output></label>';
+  let input=document.createElement('input');Object.assign(input,{type:'range',min:lo,max:hi,step,id:key,value:p[key]});
+  input.oninput=()=>{p[key]=+input.value;update()};
+  box.append(input);$('deckSliders').append(box)
+ }
+}
+function refreshDeck(){
+ $('hoodRow').hidden=p.profile!==1;
+ $('demoRow').hidden=p.profile!==1||!p.shade||onB||p.lip<1;
+ for(const [key,,,,,unit=' cm'] of deckRows){
+  const show=key==='body'||(key==='h'?p.profile===0:key==='deckWidth'?p.profile!==0:
+   ['pad','padRise','lightH'].includes(key)?p.profile===2:p.profile===1&&(p.shade||!['lip','lipAngle','reserve'].includes(key)));
+  $('box'+key).hidden=!show;
+  $('o'+key).textContent=String(p[key])+unit;
+ }
+}
+const mountButtons=new Map();
+const heightRange=groups[0].find(row=>row[0]==='z');
+const maxBHeight=32;
+function select(options,fn,title){
+let el=document.createElement('select');el.setAttribute('aria-label',title);
+for(let s of options)el.add(new Option(s,s));el.onchange=()=>fn(el.selectedIndex);return el}
+function update(){
+refreshDeck();
+for(const [name,button] of mountButtons)button.setAttribute('aria-pressed',String(activeMount===name));
+$('edgeL').textContent=front?'Pilot’s right':'Pilot’s left';
+$('edgeR').textContent=front?'Pilot’s left':'Pilot’s right';
+$('flip').textContent=front?'Mirror view':'Front view';
+$('z').max=onB?maxBHeight:heightRange[3];
+p.z=min(p.z,+$('z').max);
+$('heightLimit').textContent=onB?' · B-riser up to +32 cm':'';
+for(let g of groups)for(let [key,,lo,hi,val,u=' cm'] of g.slice(1)){
+$(key).value=p[key];$('o'+key).textContent=key==='x'?(p.x===0?'Centre':abs(p.x)+' cm '+(p.x<0?'left':'right')):String(p[key])+u}
+if(!frame)frame=requestAnimationFrame(draw)}
+function draw(){
+frame=0;let a=model(p,f,512,front),ctx=$('image').getContext('2d');
+ctx.putImageData(new ImageData(a.img,512,512),0,0);mountView(a);
+$('lens').textContent=f+'° · '+(f===220?'CIL207':'equidistant');
+$('info').textContent='Forward at top · Orange hands · White horizon';
+$('stats').innerHTML=[['Wing width',a.width,'px'],['Left hand',a.count[2],'px²'],['Right hand',a.count[3],'px²']].map(([l,v,u])=>'<div>'+l+'<b>'+v+' '+u+'</b></div>').join('');
+$('note').textContent=(a.warnings.length?'⚠ '+a.warnings.join(' ')+' ':'')+'Wing centre at neutral '+(a.H/100).toFixed(2)+' m above suspension. In the circular arc model the tips are '+(a.drop/100).toFixed(2)+' m lower. '+(a.count[2]&&a.count[3]?'Pixel counts show how much of each hand is visible.':'A hand at 0 px² is hidden or outside the frame.');
+}
+function build(){
+$('controls').replaceChildren();
+groups.forEach(([title,...rows],i)=>{
+let d=document.createElement('details');d.open=false;d.innerHTML='<summary>'+title+'</summary>';
+if(!i){
+const lensSelect=select(['CIL207 · 220° / Ø 4 mm','Compare · 195°','Compare · 180°','Compare · 160°'],j=>{f=[220,195,180,160][j];update()},'Lens');lensSelect.selectedIndex=lenses.indexOf(f);d.append(lensSelect);
+let div=document.createElement('div');div.className='buttons';div.style.marginTop='10px';
+for(let [name,x,y,z,tilt] of [['Fairing',0,16,19,defaultTilt],['Straight up',0,16,19,0],['Left B-riser',-1,4,30,defaultTilt],['Right B-riser',1,4,30,defaultTilt]]){
+let btn=document.createElement('button');btn.textContent=name;mountButtons.set(name,btn);btn.onclick=()=>{onB=x!==0;activeMount=name;
+const halfWidth=(p.w+(p.top-p.w)*.6)/2;
+Object.assign(p,{x:x*Math.round(halfWidth-6),y,z,tilt});update()};div.append(btn)}d.append(div)}
+if(i===1){
+let div=document.createElement('div');div.className='buttons';div.style.marginTop='12px';
+for(const [name,lh,rh] of [['High',48,48],['Centre',18,18],['Low',-12,-12],['Asymmetric',-10,48]]){
+let btn=document.createElement('button');btn.textContent=name;
+if(name==='Asymmetric')btn.title='Click again to switch the lower hand';
+btn.onclick=()=>{
+const swap=name==='Asymmetric' && p.lh<p.rh;
+Object.assign(p,swap?{lh:rh,rh:lh}:{lh,rh});update()
+};div.append(btn)}d.append(div)}
+for(let [key,name,lo,hi,val,u,step=1] of rows){
+let label=document.createElement('label');label.htmlFor=key;label.innerHTML='<span>'+name+(key==='z'?'<span id="heightLimit"></span>':'')+'</span>'+'<output id="o'+key+'"></output>';
+let e=document.createElement('input');Object.assign(e,{type:'range',id:key,min:lo,max:hi,step,value:p[key]});
+e.oninput=()=>{p[key]=+e.value;
+if(key==='x'&&onB)activeMount=p.x<0?'Left B-riser':p.x>0?'Right B-riser':'';
+update()};d.append(label,e)}
+if(i===0)buildDeck(d);
+let note=document.createElement('p');note.textContent=['Flight deck dimensions are estimates. The origin is halfway between the two riser attachment points.','Heights are relative to the carabiners. Negative values are below them.','Adjust flight deck dimensions under Camera. Fairing dimensions are estimates. Upper and lower riser spacing are independent.','The entire wing pivots about the origin. These are static views without flight dynamics.'][i];d.append(note);$('controls').append(d)})
+bindDeck();update()}
+$('flip').onclick=()=>{front=!front;update()};
+$('reset').onclick=()=>{p=init();f=220;onB=false;front=true;activeMount='Fairing';build()};
+$('save').onclick=()=>{let a=document.createElement('a');a.href=$('image').toDataURL();a.download='Zeolite-2-GT-'+f+'deg.png';a.click()};
+
+// Version 1. Keep this order stable for previously shared links.
+const fields='x y z tilt lh rh hx hy sy sz w top width head hz len sweep pitch roll body h lightH pad padRise deckWidth edgeY edgeZ panel face slope lip lipAngle reserve'.split(' ');
+const bounds=new Map([...groups.flatMap(g=>g.slice(1)),...deckRows].map(row=>[row[0],row]));
+const mounts=['Fairing','Straight up','Left B-riser','Right B-riser',''];
+const lenses=[220,195,180,160];
+function snapshot(){
+ return [p.profile,+p.shade,f,+front,mounts.indexOf(activeMount),...fields.map(k=>p[k])].join('_')
+}
+function restore(code){
+ if(typeof code!=='string'||code.length>300)return false;
+ const raw=code.split('_');
+ if(raw.length!==fields.length+5||!raw.every(x=>/^-?\d+(?:\.\d+)?$/.test(x)))return false;
+ const [profile,shade,lens,face,m,...vals]=raw.map(Number);
+ if(![0,1,2].includes(profile)||![0,1].includes(shade)||!lenses.includes(lens)||![0,1].includes(face)||!Number.isInteger(m)||m<0||m>=mounts.length)return false;
+ const next={profile,shade:!!shade};
+ for(const [i,key] of fields.entries()){
+  const [,,lo,hi,,,step=1]=bounds.get(key),v=vals[i],n=(v-lo)/step;
+  if(v<lo||v>hi||abs(n-Math.round(n))>1e-6)return false;
+  next[key]=v
+ }
+ if(m>=2&&next.z>maxBHeight)return false;
+ p=next;f=lens;front=!!face;activeMount=mounts[m];onB=m>=2;
+ build();return true
+}
+build()
+</script></html>
