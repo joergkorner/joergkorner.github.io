@@ -1,0 +1,474 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>XCDebrief · Stabkamera Trio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f4;color:#132d40;font:15px/1.42 system-ui,sans-serif}main{max-width:1540px;padding:14px 2.4%;margin:auto}header,.row,nav,.line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px}header{padding-bottom:12px;border-bottom:1px solid #c7d5d9}header b{font-size:23px;letter-spacing:-1px}h1{font-size:clamp(20px,2.2vw,31px);letter-spacing:-.8px;margin:12px 0}nav{justify-content:start}button,select{font:inherit;color:inherit;font-size:14px;font-weight:550;border:1px solid #bfced4;padding:7px 11px;border-radius:9px;background:white;cursor:pointer}button:hover,select:hover{border-color:#008175}button.on{background:#006e69;color:white;border-color:#006e69}input{accent-color:#007c74}label{display:block;font-size:14px;margin:10px 0 5px}label b{color:#00716b;font-variant-numeric:tabular-nums}input[type=range],label select{width:100%;display:block;margin:6px 0}input[type=range]{cursor:pointer}.line{font-weight:550}.hint,small{color:#526c78;font-size:13px}section,aside,.info{background:white;border-radius:16px;padding:15px}article{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;margin-top:14px;align-items:start}.pictures{display:grid;grid-template-columns:1.1fr 1.35fr;gap:10px;align-items:start}.dark{background:#102435;color:#f5f9fa;overflow:hidden;min-width:0;padding:12px}.dark small{color:#b4cbd5}.dark .row{font-size:14px}.circle{position:relative;max-width:500px;margin:6px auto}.circle canvas,.frame canvas{width:100%;height:auto;display:block}.legend{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font-size:12px}.legend b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.frame{display:flex;justify-content:center;background:#102435;align-items:center}.frame canvas{max-height:45vh;object-fit:contain}.shot{background:#fff;text-align:left;padding:8px;border:2px solid transparent;min-width:0;border-radius:13px;display:block}.shot.oncam{border-color:#007c74}.shot strong{font-size:14px;display:block;margin:0 0 7px}.shot span{display:block;font-size:13px;margin-top:6px;font-weight:500}.shot i{display:inline-block;width:11px;height:11px;margin-right:5px;border-radius:50%}#shots{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}#shots.many canvas{max-height:23vh}.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:10px}.sum div{border-left:3px solid #14857c;padding-left:10px}.sum b{display:block;font-size:clamp(18px,1.7vw,25px)}.warn{color:#a45013}.info{margin-top:10px}summary{font-weight:700;cursor:pointer}details{padding:12px 0;border-top:1px solid #dbe5e8}aside>strong{font-size:17px}#plan{margin-top:10px;background:#f2f7f8;padding:10px;border-radius:10px;font-size:12px}#plan svg{height:170px;display:block;margin:auto;width:100%}.stat{text-align:center}.stick{position:sticky;top:8px;min-width:0}.diag{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:10px}.diag svg{width:100%;max-height:182px}.diag p{margin:4px 0}#msg{margin-top:8px}.mini{font-size:12px;color:#536c7d}#toggle{font-size:12px;border:none;background:#30485a;color:white;padding:5px 8px}#flight{margin-top:5px}.cbtn{display:flex;gap:5px;margin:10px 0}.cbtn button{flex:1}.info details{border:none;padding:0}footer{margin:12px 0}
+@media(max-width:1130px){article{grid-template-columns:minmax(0,1fr) 280px}.pictures{grid-template-columns:1fr 1.2fr}.shot{padding:5px}.shot span{font-size:12px}.dark{padding:9px}.dark .row{font-size:12px}.sum small{font-size:11px}}
+@media(max-width:850px){article{display:flex;flex-direction:column}.stick{position:static;width:100%}aside{width:100%}.diag{grid-template-columns:1fr 1fr}.pictures{grid-template-columns:1fr 1.2fr}}
+@media(max-width:610px){.pictures{display:block}.dark{margin-bottom:8px}.circle{max-width:315px}.sum{grid-template-columns:1fr 1fr}.diag{display:block}.frame canvas{max-height:35vh}button,select{font-size:13px}header b{font-size:18px}main{padding:10px}.shot span{font-size:11px}#shots.many canvas{max-height:30vh}.stick{display:contents}article{gap:9px}.pictures{width:100%}.info{width:100%;margin:0}.lower{order:4}aside{order:3}}
+#shots.trio .mid{grid-column:1/-1}#shots.trio .mid canvas{max-height:clamp(155px,24vh,275px)}#shots.trio .shot:not(.mid) canvas{max-height:clamp(170px,26vh,320px)}.trio .shot{padding:6px}.trio .shot strong,.trio .shot span{margin:3px 0}.trio .shot span{font-size:12px}[hidden]{display:none!important}.stick{position:static}.dark{position:sticky;top:8px}.frame{border-radius:5px;overflow:hidden}
+@media(max-width:610px){.dark{position:static}#shots.trio .mid canvas{max-height:195px}}
+#fovs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}#fovs button{padding:8px 0;font-size:13px}.shot span.pxline{color:#006b63;margin-top:5px;font-size:13px}.shot span.extent{color:#506879;font-size:12px;margin-top:1px}.device{margin:12px 0;background:#f7fafb;border:1px solid #d1dfe3;border-radius:14px;overflow:hidden}.device .row,.device footer{padding:10px 14px}.device canvas{display:block;width:100%;height:auto;max-height:280px;object-fit:contain;background:linear-gradient(160deg,#eef4f6,#e4edef);touch-action:none;cursor:grab}.device nav{gap:5px}.device footer{font-size:13px;color:#425d6c}.device footer p{margin:6px 0}.device .on{background:#006e69;color:white}</style></head><body><main>
+<header><b>XCDebrief</b><nav><select id="res" aria-label="Bildauflösung bei 4 zu 3"><option value="640">640 × 480 · HM0360</option><option value="512">512 × 384</option><option value="320">320 × 240</option></select><select id="mode" aria-label="Kamerazahl"><option value="2">2 × Hochformat</option><option value="3">3 · Kappe und Arme</option><option value="4">4 · zusätzlich Kappe und Vorschuss</option></select><button id="save">Einstellung sichern</button><button id="reset">Zurücksetzen</button></nav></header>
+<div class="row"><h1>Stabkamera am Cockpit</h1><nav><button data-sc="0">Normalflug</button><button data-sc="1">Hände tief</button><button data-sc="2">Links tief</button><button data-sc="3">Vorschuss 40°</button><button data-sc="4">Seitlich 25°</button></nav></div>
+<article><div class="stick"><div class="pictures"><section class="dark"><div class="row"><strong>Übersicht · 220°</strong><button id="toggle">Felder aus</button></div><div class="circle"><canvas id="fish" aria-label="Virtuelles Fischauge mit Sichtfeldern"></canvas></div>
+<div class="legend" id="legend"></div><div style="text-align:center;margin-top:6px"><small>Blick zum Piloten · Hände orange</small></div></section><div id="shots"></div></div>
+<section class="device"><div class="row"><strong>Stabkamera · Gehäuse</strong><nav aria-label="Geräteansicht"><button id="deviceIso">Schrägansicht</button><button id="deviceLeft">Linkes Ende</button><button id="deviceRight">Rechtes Ende</button><button id="deviceBase">Unterseite</button></nav></div><canvas id="deviceModel" aria-label="Drehbares Gehäusemodell mit ausgerichteten Kameraflächen und flachem Boden"></canvas><footer><nav aria-label="Montageart"><button id="mountDirect">Oben mit Klett</button><button id="mountWedge">Im Cockpit mit Keil</button></nav><p id="deviceCaption"></p>Zum Drehen ziehen. Modulflächen und Objektive sind schematisch.</footer></section><section class="info"><div class="sum" id="status"></div><div id="msg" class="hint"></div></section>
+<section class="info lower"><div class="diag"><div id="side"></div><div><strong>Wo sitzt die Kamera?</strong><p class="hint" id="pos"></p><p class="hint">Das Kreisbild dient zur Orientierung. Die farbigen Linien zeigen die Blickwinkel. Die Einzelbilder berücksichtigen den Abstand der Linsen und Verdeckungen.</p></div></div></section></div>
+<aside><strong id="camtitle">Beide Seitenkameras</strong><label><input id="pair" type="checkbox" checked> Spiegelbildlich koppeln</label>
+<div id="angles"></div><div class="mini" id="help"></div><div class="cbtn" id="fovs"><button>80°</button><button>90°</button><button>100°</button><button>105°</button><button>115°</button></div>
+<div class="hint" id="fovhint"></div><div id="central"><div class="mini" style="margin-top:12px">Mittlere Kamera</div><div class="cbtn"><button id="zenith">Senkrecht</button><button id="lead">10° vor</button></div></div><div id="plan"></div>
+<details open><summary>Flug und Hände</summary><div id="flight"></div></details>
+<details><summary>Linse und Sensor</summary><div id="camEdit"></div></details>
+<details><summary>Stab und Cockpit</summary><div id="mount"></div></details>
+<details><summary>Gurtzeug und Schirm</summary><div id="geometry"></div></details>
+</aside></article>
+<footer class="hint"><details><summary>Modell und Grenzen</summary><p>Beim Wechsel zwischen zwei und drei Kameras werden die Seitenwinkel auf die jeweilige Voreinstellung gesetzt. Die Übersicht ist eine virtuelle, äquidistante 220°-Projektion aus der Stabmitte, 5 cm über der Achse, um 45° zum Piloten geneigt. Sie ist keine weitere Kamera. Die Feldgrenzen zeigen Richtungen für weit entfernte Objekte. Bei nahen Armen zählt das jeweilige Einzelbild.</p><p>Die Einzelbilder verwenden eine perspektivische Projektion ohne Linsenverzeichnung. Die Pixelzahl zählt die sichtbaren Bildpunkte der Kappe nach allen Verdeckungen. Breite und Höhe geben den Abstand zwischen den äussersten sichtbaren Schirmpixeln einschliesslich der Randpixel an. Die Prozentangabe beim Pixelwert bezieht sich auf das gesamte Einzelbild. Die Auflösungsauswahl oben gilt für 4:3. Bei anderen Formaten bleibt die lange Seite gleich. Der Bildwinkel gilt für die lange Seite, wahlweise für die Diagonale oder die kurze Seite. Je nach Objektiv müssen diese Werte mit einem Testbild kalibriert werden.</p><p>Modell der Zeolite 2 GT ML mit 12,60 m ausgelegter und 9,90 m projizierter Spannweite. Die gewölbte Kappe pendelt starr. Die Armsegmente sind 32 und 35 cm lang. Die Höhen beziehen sich auf die Aufhängung. Die Armzahl schätzt den sichtbaren Anteil entlang der Armmitte, die Handzahl den sichtbaren Raumwinkel der Hand. Kappenanteile beziehen sich auf Tuchfläche. Gemeinsam sichtbare Fläche wird nur einmal gezählt. Alle Angaben sind geometrische Näherungen. Eine sichtbare Kappe kann an der Spitze angeschnitten sein.</p></details></footer></main>
+
+<script>
+
+const D=Math.PI/180, {sin,cos,sqrt,abs,hypot,min,max,atan2,PI}=Math;
+const defaultTilt=65;
+const groups=[
+['Kamera',['riser','Länge B-Tragegurt',35,80,49.9,' cm',.1],['dropB','Griff unter Gurtende',0,30,12,' cm',.5],['inB','Linse zum Piloten hin',0,22,3,' cm',.5],['upB','Linse unter Gurtende',0,12,2,' cm',.5],['backB','Linse nach innen',0,15,0,' cm',.5],['x','Seitlich',-45,45,0],['y','Vor der Aufhängung',-15,60,16],['z','Höhe über Aufhängung',-15,90,19,' cm',.1],['tilt','Zum Piloten geneigt',-30,80,defaultTilt,'°']],
+['Hände und Arme',['holdB','Handmitte nach innen ab Gurt',0,12,0,' cm',.5],['lh','Linke Hand · Höhe',-30,65,30],['rh','Rechte Hand · Höhe',-30,65,30],['hx','Abstand der Hände',0,110,70],['hy','Hände vor Aufhängung',-35,25,-9],['sy','Schultern vor Aufhängung',-50,-10,-32],['sz','Schulterhöhe',-20,30,3]],
+['Submarine · Hülle und Gurte',['w','Abstand unten',36,56,46],['top','Abstand am Gurtende',40,76,58],['width','Breite der Hülle',40,75,54],['head','Helmmitte vor Aufhängung',-60,-15,-41],['hz','Helmmitte über Aufhängung',0,45,22]],
+['Kappe · Zeolite 2 GT ML',['len','A1 inklusive Tragegurt',690,840,766.3,' cm',0.1],['sweep','Pfeilung am Rand',0,160,78],['pitch','Pendeln nach vorn',-45,45,0,'°'],['roll','Pendeln nach rechts',-45,45,0,'°']]];
+const deckRows=[
+ ['body','Gerätefuss bis Linse · vertikal',0,12,3,' cm',.5],
+ ['h','Hüllenscheitel',-5,32,16,' cm',.5],
+ ['lightH','Hülle unter dem Cockpit',-5,32,13,' cm',.5],
+ ['pad','Klettfläche · Tiefe',8,38,22],
+ ['padRise','Cockpit über Hülle',.5,10,3,' cm',.5],
+ ['deckWidth','Cockpitbreite',15,40,32],
+ ['edgeY','Oberkante vor Aufhängung',0,35,8,' cm',.5],
+ ['edgeZ','Höhe der Oberkante',0,30,8,' cm',.5],
+ ['panel','Länge der Klettseite',9,23,12],
+ ['face','Klettseite zur Horizontalen',40,85,69,'°'],
+ ['slope','Oberseite abfallend',20,60,30,'°'],
+ ['lip','Überstand zum Piloten',.5,12,4,' cm',.5],
+ ['lipAngle','Blende zum Piloten ansteigend',-15,40,0,'°'],
+ ['reserve','Oben unzugängliche Klettlänge',0,8,3,' cm',.5]];
+const init=()=>({profile:0,shade:true,...Object.fromEntries([...groups.flatMap(g=>g.slice(1)),...deckRows].map(a=>[a[0],a[4]]))});
+const add=(a,b)=>a.map((v,i)=>v+b[i]), mul=(a,s)=>a.map(v=>v*s),sub=(a,b)=>add(a,mul(b,-1)),dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),unit=a=>mul(a,1/(hypot(...a)||1));
+function cockpit(p){
+ const wedge=p.profile===1, alpha=p.face*D, rear=p.edgeY-p.panel*cos(alpha),
+ base=p.edgeZ-p.panel*sin(alpha), nose=p.edgeY+(p.edgeZ-base)/Math.tan(p.slope*D),
+ crown=wedge?base:p.profile===2?p.lightH:p.h, half=p.deckWidth/2,
+ lip=wedge&&p.shade?p.lip:0, slope=Math.tan(p.lipAngle*D);
+ const skin=(x,y)=>{
+  let k=1-(x/(p.width/2))**2-((y-12)/100)**2;
+  return k<0?null:crown-34+34*sqrt(k)
+ };
+ const top=(x,y)=>{
+  if(p.profile===2&&abs(x)<=half&&y>=0&&y<=p.pad)return p.lightH+p.padRise;
+  if(wedge&&abs(x)<=half&&y>=rear&&y<=nose)
+   return p.edgeZ-(y<=p.edgeY?(p.edgeY-y)*Math.tan(alpha):(y-p.edgeY)*Math.tan(p.slope*D));
+  return skin(x,y)
+ };
+ const lipHeight=y=>p.edgeZ+(p.edgeY-y)*slope;
+ const under=(x,y)=>lip>0&&abs(x)<=half&&y>=p.edgeY-lip&&y<=p.edgeY;
+ const surface=top(p.x,p.y),gap=surface===null?null:p.z-surface;
+ const inside=gap!==null&&gap< -1e-6;
+ const clip=(v,a,b)=>max(a,min(b,v));
+ // Closest base in plan view. The top strip under the hood is reserved.
+ const bx=clip(p.x,-half,half);
+ const by=wedge?clip(p.y,rear,p.edgeY-min(p.panel,lip?p.reserve:0)*cos(alpha)):clip(p.y,0,p.pad);
+ const bz=top(bx,by), offset=hypot(p.x-bx,p.y-by), rise=p.z-bz-p.body;
+ const onLip=under(p.x,p.y)&&abs(p.z-lipHeight(p.y))<.01;
+ // Check straight segment from the selected base to the lens.
+ let blocked=false;
+ for(let j=1;j<100;j++){
+  let t=j/100,z=bz+t*(p.z-bz),v=top(bx+t*(p.x-bx),by+t*(p.y-by));
+  if(v!==null&&v>z+.01){blocked=true;break}
+ }
+ let den=p.z-bz+(p.y-by)*slope,t=(lipHeight(by)-bz)/den;
+ if(t>0&&t<=1&&under(bx+t*(p.x-bx),by+t*(p.y-by)))blocked=true;
+ return {wedge,alpha,rear,base,nose,crown,half,lip,slope,skin,top,under,lipHeight,surface,gap,inside,bx,by,bz,offset,rise,blocked,onLip};
+}
+// Local riser frame. Distances in cm. The grip and lens follow the same rotation.
+function rig(p){
+ const pitch=p.pitch*D,roll=p.roll*D,dx=(p.top-p.w)/2,L=p.riser,dz=sqrt(L*L-dx*dx);
+ const rotate=([x,y,z])=>{const h=z*cos(pitch)-y*sin(pitch);return [x*cos(roll)+h*sin(roll),y*cos(pitch)+z*sin(pitch),h*cos(roll)-x*sin(roll)]};
+ const side=p.clip||-1;
+ const point=(s,down=0,inward=0,back=0,up=0)=>add([s*p.w/2,0,0],rotate([s*(dx*(1-down/L)-inward),-back,dz*(1-down/L)+up]));
+ const grip=(s,v=0,up=0)=>point(s,p.dropB,v,p.old?p.backB:0,up);
+ return {rotate,point,grip,side,dz,lens:p.old?grip(side,p.inB,p.upB):point(side,p.upB,p.backB,p.inB),hand:s=>p.gripped?grip(s,0):[s*p.hx/2,p.hy,s<0?p.lh:p.rh]}
+}
+
+const cross=([a,b,c],[d,e,f])=>[b*f-c*e,c*d-a*f,a*e-b*d];
+function scene(p,devicePolygons){
+const arms=[[],[]],G=rig(p),warnings=[],verts=[],faces=[],targets=[];
+function mesh(m,n,fn,paint,tag=4){
+ let base=verts.length;
+ for(let i=0;i<=m;i++)for(let j=0;j<=n;j++){
+ let a=verts.length;verts.push(fn(i/m,j/n));if(!i||!j)continue;
+ let b=a-1,c=b-n-1,d=c+1,col=paint(i-1,j-1);
+ faces.push([a,b,c,col,tag],[a,c,d,col,tag]);
+ if(tag<4){
+ let A=verts[a],B=verts[b],C=verts[c],E=verts[d],mid=mul(add(add(A,B),add(C,E)),.25),normal=mul(cross(sub(C,A),sub(E,B)),.5);
+ if(tag>1){let o=[(tag===2?-1:1)*p.hx/2,p.hy,tag===2?p.lh:p.rh];if(dot(normal,sub(mid,o))<0)normal=mul(normal,-1)}
+ targets.push({mid,normal,tag,area:hypot(...normal),u:(i-.5)/m})
+ }
+ }}
+function oval(o,r,color,tag=4,m=32,n=18){
+mesh(m,n,(u,v)=>{u*=2*PI;v=(v-.5)*PI;return add(o,[r[0]*cos(u)*cos(v),r[1]*sin(u)*cos(v),r[2]*sin(v)])},(i,j)=>color[min(2,Math.floor(j/n*3))],tag)}
+function rod(a,b,r,col,n=12,tag=4){
+let d=sub(b,a),e=unit(d),q=unit(abs(e[2])>.95?[e[2],0,-e[0]]:[-e[1],e[0],0]),t=unit(sub([e[1]*q[2],e[2]*q[0],e[0]*q[1]],[e[2]*q[1],e[0]*q[2],e[1]*q[0]]));
+mesh(r<1?5:12,n,(u,v)=>add(add(a,mul(d,v)),add(mul(q,r*cos(2*PI*u)),mul(t,r*sin(2*PI*u)))),()=>col,tag)}
+let lo=0,hi=PI/2;for(let i=0;i<45;i++){let a=(lo+hi)/2;if(sin(a)/a>990/1260)lo=a;else hi=a}
+const R=630/hi,H=sqrt(p.len**2-(p.w/2)**2-70**2),pitch=p.pitch*D,roll=p.roll*D;
+function swing([x,y,z]){let h=z*cos(pitch)-y*sin(pitch);return [x*cos(roll)+h*sin(roll),y*cos(pitch)+z*sin(pitch),h*cos(roll)-x*sin(roll)]}
+function wing(u,v){let t=2*u-1,c=233*(1-t*t)**.30;return swing([R*sin(t*hi),-p.sweep*t*t+c*(v-.5),H-R*(1-cos(t*hi))])}
+mesh(71*4,12,wing,(i,j)=>j>=14?0x0b5267:j===13?0xf8f5e8:i%4===0?0x13958a:i<12||i>=272?0xf4bf47:0x25bca1,1);
+let deck=cockpit(p),shell=[0,12,deck.crown-34],size=[p.width/2,100,34];
+if(deck.inside)warnings.push('Die Linse liegt im Gurtzeug. Das Bild ist geometrisch ungültig.');
+if(deck.onLip)warnings.push('Die Linse liegt auf der Sonnenblende.');
+oval(shell,size,[0x293952,0x384d64,0x4d667a],4,84,46);
+if(deck.wedge){
+ const {half,rear,nose,top,skin}=deck;
+ for(let [a,b,col] of [[rear,p.edgeY,0x315263],[p.edgeY,nose,0x43576c]]){
+  mesh(56,40,(u,v)=>{let y=a+(b-a)*v;return [(2*u-1)*half,y,top(0,y)]},()=>col);
+  for(let sign of [-1,1])mesh(32,24,(u,v)=>{
+   let y=a+(b-a)*u,z=top(0,y);
+   return [sign*half,y,z+v*(deck.base-34-z)]
+  },()=>0x304557)
+ }
+ for(let y of [rear,nose])mesh(48,20,(u,v)=>[(2*u-1)*half,y,deck.base-34*v],()=>0x304557);
+}
+
+if(p.profile===2){
+ const h=p.lightH+p.padRise,w=deck.half;
+ mesh(64,48,(u,v)=>[(2*u-1)*w,v*p.pad,h],()=>0x344f60);
+ for(let s of [-1,1]){
+  mesh(36,30,(u,v)=>[s*w,p.pad*u,h-v*(34+p.padRise)],()=>0x2a4055);
+  mesh(48,30,(u,v)=>[(2*u-1)*w,s===1?p.pad:0,h-v*(34+p.padRise)],()=>0x304557);
+ }
+}
+oval([0,p.head,p.hz],[13,16,15],[0x17293a,0x304964,0x637e96]);
+oval([0,p.head+10,p.hz],[10,8,9],[0x8b594b,0xc78967,0x274253]);
+for(let s of [-1,1]){
+let a=[s*p.w/2,0,0],b=add(a,swing([s*(p.top-p.w)/2,0,G.dz]));
+rod(a,b,.5,0x263043,24);
+for(let t of [.08,.34,.62,.83,.97])rod(b,wing((1+s*t)/2,.79),.32,0x546e7b,36);
+let shoulder=[s*21,p.sy,p.sz],hand=[s*p.hx/2,p.hy,s<0?p.lh:p.rh],d=sub(hand,shoulder),l=hypot(...d),e=unit(d),g=[s*.48,-.32,-1],q=unit(sub(g,mul(e,dot(e,g)))),m=(l*l+32**2-35**2)/(2*(l||1)),elbow=add(shoulder,add(mul(e,l>67?l/2:m),mul(q,sqrt(max(0,32**2-m*m)))));
+if(l>67||l<3)warnings.push((s<0?'Links':'Rechts')+' ausserhalb der Armreichweite.');
+for(let j=0;j<100;j++){let a=j<50?shoulder:elbow,b=j<50?elbow:hand;arms[s<0?0:1].push(add(a,mul(sub(b,a),(j%50+.5)/50)))}
+rod(shoulder,elbow,5.8,0x2a3f56,12,s<0?5:6);oval(elbow,[5.8,5.8,5.8],[0x2a3f56,0x2a3f56,0x2a3f56],s<0?5:6);rod(elbow,hand,4.4,0x42618a,12,s<0?5:6);
+oval(hand,[5,5.5,7],[0xdd5723,0xff792e,0xffac59],s<0?2:3)}
+
+if(deck.lip)mesh(24,10,(u,v)=>[(2*u-1)*deck.half,p.edgeY-v*deck.lip,deck.lipHeight(p.edgeY-v*deck.lip)],()=>0x704a37);
+for(const {points,colour} of devicePolygons){
+ const start=verts.length;verts.push(...points);
+ for(let j=1;j<points.length-1;j++)faces.push([start,start+j,start+j+1,colour,4])
+}
+return {arms,verts,faces,targets,warnings,wing,H}
+}
+const num=n=>String(Math.round(n*10)/10).replace('.',','),pct=v=>v>=.999999?'100 %':v<=0?'0 %':v>.99?'>99 %':v<.01?'<1 %':num(v*100)+' %';
+function lens(c,p){
+ let a=c.az*D,b=c.el*D,r=c.rot*D,dir=[sin(a)*cos(b),cos(a)*cos(b),sin(b)],right=[cos(a),-sin(a),0],up=cross(right,dir);
+ let U=add(mul(right,cos(r)),mul(up,sin(r))),V=add(mul(right,-sin(r)),mul(up,cos(r)));
+ let W=state.res,T=W*({4:.75,1:1,16:.5625})[c.ratio],f=(c.ref==='d'?hypot(W,T):c.ref==='v'?T:W)/2/Math.tan(c.fov*D/2);
+ let rad=unit([0,dir[1],dir[2]]);if(hypot(dir[1],dir[2])<1e-7)rad=[0,0,1];
+ return {rot:c.rot,C:add([c.x,p.y,p.z],mul(rad,p.dia/2+.1)),dir,U,V,W,T,f,h:2*Math.atan(W/2/f)/D,v:2*Math.atan(T/2/f)/D}
+}
+function render(s,L,canvas){
+ const {C,dir,U,V,W,T,f}=L;
+ const pixels=new Uint8ClampedArray(W*T*4),ids=new Uint8Array(W*T),depth=new Float32Array(W*T);
+ function put(i,col){let k=i*4;pixels[k]=col>>16;pixels[k+1]=col>>8&255;pixels[k+2]=col&255;pixels[k+3]=255}
+ for(let j=0;j<T;j++)for(let i=0;i<W;i++){
+ let z=dir[2]+((i+.5-W/2)*U[2]+(T/2-j-.5)*V[2])/f,k=min(1,abs(z)),b=j*W+i;
+ put(b,abs(z)<.004?0xfffef4:z>0?0xc3e7f7-Math.round(31*k)*65536-Math.round(20*k)*256-Math.round(11*k):0x91a79a-Math.round(30*k)*65793)}
+ function local(pt){let x=pt[0]-C[0],y=pt[1]-C[1],z=pt[2]-C[2];return [x*U[0]+y*U[1]+z*U[2],x*V[0]+y*V[1]+z*V[2],x*dir[0]+y*dir[1]+z*dir[2]]}
+ function project(v){let d=1/v[2];return [W/2+f*v[0]*d,T/2-f*v[1]*d,d]}
+ const near=.05,xyz=s.verts.map(local),proj=xyz.map(v=>v[2]>=near?project(v):null);
+ function tri(a,b,c,col,tag){
+ let x=a[0],y=a[1],i0=max(0,Math.ceil(min(x,b[0],c[0])-.5)),i1=min(W-1,Math.floor(max(x,b[0],c[0])-.5)),j0=max(0,Math.ceil(min(y,b[1],c[1])-.5)),j1=min(T-1,Math.floor(max(y,b[1],c[1])-.5));
+ if(i1<i0||j1<j0)return;
+ let bx=b[0]-x,by=b[1]-y,cx=c[0]-x,cy=c[1]-y,det=bx*cy-cx*by;if(abs(det)<1e-10)return;
+ for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){
+ let dx=i+.5-x,dy=j+.5-y,u=(dx*cy-dy*cx)/det,v=(bx*dy-by*dx)/det;if(u<0||v<0||u+v>1)continue;
+ let n=j*W+i,d=a[2]+(b[2]-a[2])*u+(c[2]-a[2])*v;if(d>depth[n]){depth[n]=d;ids[n]=tag;put(n,col)}}
+ }
+ for(let [i,j,k,col,tag] of s.faces){
+ let a=proj[i],b=proj[j],c=proj[k];if(!a&&!b&&!c)continue;
+ if(a&&b&&c){tri(a,b,c,col,tag);continue}
+ let cut=[],prev=xyz[k];for(let v of [xyz[i],xyz[j],xyz[k]]){
+ if((prev[2]>=near)!==(v[2]>=near)){let t=(near-prev[2])/(v[2]-prev[2]);cut.push(project([prev[0]+(v[0]-prev[0])*t,prev[1]+(v[1]-prev[1])*t,near]))}
+ if(v[2]>=near)cut.push(project(v));prev=v}
+ for(let l=2;l<cut.length;l++)tri(cut[0],cut[l-1],cut[l],col,tag)
+ }
+ let portrait=abs(L.rot)===90,display=pixels;
+ if(portrait){
+ display=new Uint8ClampedArray(pixels.length);
+ let from=new Uint32Array(pixels.buffer),to=new Uint32Array(display.buffer);
+ for(let y=0;y<T;y++)for(let x=0;x<W;x++)to[L.rot>0?(W-1-x)*T+y:x*T+T-1-y]=from[y*W+x];
+ }
+ canvas.width=portrait?T:W;canvas.height=portrait?W:T;canvas.getContext('2d').putImageData(new ImageData(display,canvas.width,canvas.height),0,0);
+ let total=[0,0,0,0],seen=[0,0,0,0],count=[0,0,0,0,0,0,0],vis=new Set(),inframe=0;
+ let left=W,right=-1,top=T,bottom=-1;
+ for(let n=0;n<ids.length;n++){
+  let id=ids[n];count[id]++;
+  if(id!==1)continue;
+  let x=n%W,y=Math.floor(n/W);
+  left=min(left,x);right=max(right,x);top=min(top,y);bottom=max(bottom,y);
+ }
+ let width=max(0,right-left+1),height=max(0,bottom-top+1);
+ const wingPx={area:count[1],width:portrait?height:width,height:portrait?width:height,fraction:count[1]/(W*T)};
+ for(let t of s.targets){
+ let {mid,normal,area,tag}=t;
+ let v=sub(C,mid),weight=tag===1?area:max(0,dot(normal,v))/hypot(...v)**3;
+ total[tag]+=weight;if(!weight)continue;
+ let q=local(mid);if(q[2]<near)continue;let [x,y]=project(q);
+ if(x<0||x>=W||y<0||y>=T)continue;
+ if(tag===1)inframe+=area;
+ let index=Math.floor(y)*W+Math.floor(x);
+ if(ids[index]===tag||depth[index]<1/q[2]*.999){seen[tag]+=weight;if(tag===1)vis.add(t)}
+ }
+ let arms=s.arms.map((pts,k)=>pts.filter(pt=>{let q=local(pt);if(q[2]<=near)return false;let [x,y]=project(q);return x>=0&&x<W&&y>=0&&y<T&&ids[Math.floor(y)*W+Math.floor(x)]===5+k}).length);
+ return {wingPx,arms,count,vis,inframe:inframe/total[1],share:seen.map((n,i)=>n/(total[i]||1))}
+}
+function controls(id,obj,rows){
+ let root=$(id);root.replaceChildren();
+ for(let [key,name,lo,hi,step=1,suffix=' cm'] of rows){
+ let label=document.createElement('label'),inp=document.createElement(Array.isArray(lo)?'select':'input');label.innerHTML='<span class="line">'+name+'<b></b></span>';let value=label.querySelector('b');
+ if(Array.isArray(lo)){for(let [k,t] of lo)inp.add(new Option(t,k))}else{inp.type='range';inp.min=lo;inp.max=hi;inp.step=step}
+ inp.value=obj[key];let show=()=>value.textContent=Array.isArray(lo)?'':num(obj[key])+suffix;show();
+ inp.oninput=()=>{obj[key]=typeof obj[key]==='number'?+inp.value:inp.value;show();
+ if(id==='camEdit')sync();
+ if(key==='bar'){for(let c of state.cams)c.x=min(obj.bar/2,max(-obj.bar/2,c.x));camUI()}
+ if(key==='profile'){obj.y=obj.profile===1?obj.edgeY:16;mountUI()}
+ if(key==='edgeY'&&obj.profile===1)obj.y=obj.edgeY;
+ schedule()};label.append(inp);root.append(label)
+ }}
+function flightUI(){controls('flight',state.p,[['pitch','Vorschuss',-45,85,1,'°'],['roll','Pendeln nach rechts',-55,55,1,'°'],['lh','Linke Hand · Höhe',-30,65],['rh','Rechte Hand · Höhe',-30,65],['hx','Handabstand',30,110],['hy','Hände vor Aufhängung',-35,25]])}
+function mountUI(){let p=state.p;controls('mount',p,[['bar','Stablänge',12,36],['dia','Gehäusehöhe',1.5,5,.1],['lift','Sockelhöhe',0,15,.5],['profile','Cockpitprofil',[[2,'Flache Klettfläche'],[0,'Geschlossene Hülle'],[1,'Keil mit Blende']]],...(p.profile===1?[['edgeY','Kante vor Aufhängung',0,35],['edgeZ','Kantenhöhe',0,30],['face','Neigung der Klettfläche',40,85,1,'°'],['lip','Blendentiefe',.5,12,.5],['lipAngle','Blendenwinkel',-15,40,1,'°']]:[['y','Stab vor Aufhängung',0,p.profile===2?p.pad:55,.1],...(p.profile===2?[['lightH','Höhe der Hülle',-5,32,.5],['padRise','Cockpit über Hülle',.5,10,.5]]:[['h','Hüllenhöhe',-5,32,.5]])]),['deckWidth','Cockpitbreite',15,40]])}
+function diagram(p,ls){
+ let A=$('plan');let svg='<svg viewBox="-64 -55 128 124" style="height:100%" xmlns="http://www.w3.org/2000/svg"><g transform="scale(1,-1)">';
+ const rect=(x,y,w,h,c,r)=>svg+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>',circle=(x,y,r,c)=>svg+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',line=(x,y,a,b,w,c)=>svg+='<path d="M'+x+','+y+' L'+a+','+b+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>';
+ rect(-p.width/2,-56,p.width,112,'#dfe9ec',22);rect(-p.deckWidth/2,p.profile===1?p.edgeY-4:0,p.deckWidth,p.profile===1?18:p.pad,'#b2c9d0',2);
+ line(-57,0,57,0,.35,'#8ea8ac');circle(0,p.head,13,'#455f75');circle(0,p.head+4,9,'#627f92');
+ for(let s of [-1,1]){circle(s*p.w/2,0,1.6,'#162f42');line(21*s,p.sy,p.hx/2*s,p.hy,6,'#5a7a95');circle(p.hx/2*s,p.hy,5,'#ff812f')}
+ svg+=housingOutline('top');
+ ls.forEach(({C:[x,y],dir:[dx,dy]},i)=>{let c=colors[i];let X=x+26*dx,Y=y+26*dy;
+ line(x,y,X,Y,.85,c);circle(x,y,1.5,c);circle(X,Y,3.25,c);
+ svg+='<text transform="scale(1,-1)" x="'+X+'" y="'+(-Y+1.4)+'" font-family="system-ui" font-size="4.3" text-anchor="middle" fill="white">'+(i+1)+'</text>'});
+ svg+='</g></svg>';
+ A.innerHTML='<div class="row"><strong>Montage von oben</strong><small>Flugrichtung ↑</small></div><div class="schematic" style="background:#f6faf9">'+svg+'</div><div class="stat">'+num(p.bar)+' cm · Ø '+num(p.dia)+' cm · Achshöhe '+num(p.z)+' cm</div>'
+}
+const $=id=>document.getElementById(id),colors=['#1766cf','#ad347b','#007765','#ac6200'],bright=['#57b5ff','#ff88c4','#56efc2','#ffcb5c'];
+function initial(){return {mode:'3',paired:true,active:0,overlay:true,p:{...init(),profile:2,bar:20,dia:2.5,y:0,x:0,z:17.25,lift:0,hh:7,shade:true},
+cams:['Links','Rechts','Kappe','Vorschuss'].map((name,i)=>({name,x:[-9,9,0,3][i],pan:i<2?65:180,tip:[93,93,0,45][i],twist:0,fov:100,ratio:'4',ref:'h'}))}}
+let state=/*CONFIG*/{"mode":"3","paired":true,"active":1,"overlay":true,"p":{"profile":1,"shade":true,"riser":49.9,"dropB":12,"inB":3,"upB":2,"backB":0,"x":0,"y":8,"z":9.4,"tilt":65,"holdB":0,"lh":30,"rh":30,"hx":70,"hy":-9,"sy":-32,"sz":3,"w":46,"top":58,"width":54,"head":-41,"hz":22,"len":766.3,"sweep":78,"pitch":0,"roll":0,"body":3,"h":16,"lightH":13,"pad":22,"padRise":3,"deckWidth":32,"edgeY":8,"edgeZ":8,"panel":12,"face":69,"slope":30,"lip":4,"lipAngle":0,"reserve":3,"bar":15,"dia":2.8,"lift":0,"hh":7},"cams":[{"name":"Links","x":-6.5,"pan":68,"tip":82,"twist":0,"fov":105,"ratio":"4","ref":"h"},{"name":"Rechts","x":6.5,"pan":68,"tip":82,"twist":0,"fov":105,"ratio":"4","ref":"h"},{"name":"Kappe","x":0,"pan":180,"tip":0,"twist":0,"fov":105,"ratio":"4","ref":"h"},{"name":"Vorschuss","x":3,"pan":180,"tip":45,"twist":0,"fov":100,"ratio":"4","ref":"h"}],"res":640}/*ENDCONFIG*/||initial();
+function sync(){let {active:i,cams:c,paired}=state;if(i>1||!paired)return;let o=c[1-i];Object.assign(o,{...c[i],name:o.name,x:-c[i].x,twist:-c[i].twist})}
+function camera(c,i,p){
+ let side=i===0?-1:1,az=side*(180-c.pan),el=90-c.tip;
+ if(i>=2){az=180;el=90+c.tip}
+ let L=lens({...c,az,el,rot:(i<2?-side*90:0)+c.twist},p);
+ if(i<2)L.rot=-side*90;
+ const r=p.dia/2;
+ L.anchor=[i<2?(i===0?-1:1)*(p.bar/2-r):c.x,p.y,p.z];
+ L.base=add(L.anchor,mul(L.dir,(i<2?.72:1.02)*r));
+ const depth=min(.50,.34*r);
+ // Keep even a downward facing module above the flat mounting plane.
+ const low=L.base[2]-r*(.62*abs(L.U[2])+.49*abs(L.V[2]));
+ const lowGlass=L.base[2]+depth*L.dir[2]-.37*r*hypot(L.U[2],L.V[2]);
+ L.base[2]+=max(0,p.z-r-min(low,lowGlass)+.02);
+ L.C=add(L.base,mul(L.dir,depth));
+ return L
+}
+function overview(s,p,ls){
+ const N=512,R=250,A=110*D,R2=R*R,root=Math.SQRT1_2,C=[0,p.y,p.z+5],pixels=new Uint8ClampedArray(N*N*4),depth=new Float32Array(N*N).fill(Infinity),bits=new Uint8Array(N*N);
+ function put(i,col){let k=i*4;pixels[k]=col>>16;pixels[k+1]=col>>8&255;pixels[k+2]=col&255;pixels[k+3]=255}
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+ let u=i+.5-N/2,v=N/2-j-.5,r=sqrt(u*u+v*v),n=j*N+i;
+ if(r>R){put(n,0x102435);continue}
+ let t=r*A/R,k=sin(t)/(r||1),x=-u*k,y=root*(v*k-cos(t)),z=root*(v*k+cos(t));
+ put(n,abs(z)<.006?0xfffcec:z>0?0xc3e7f7-Math.round(z*20)*65793:0x8ea99d-Math.round(-z*20)*65793);
+ if(state.overlay)for(let m=0;m<ls.length;m++){let l=ls[m],a=l.dir,b=l.U,c=l.V,w=(a[0]*x+a[1]*y+a[2]*z)/l.f;
+ if(w>0&&abs(b[0]*x+b[1]*y+b[2]*z)<=l.W/2*w&&abs(c[0]*x+c[1]*y+c[2]*z)<=l.T/2*w)bits[n]|=1<<m}
+ }
+ const pr=s.verts.map(([x,y,z])=>{y-=C[1];z-=C[2];let v=root*(y+z),w=root*(z-y),l=hypot(x,v),k=R/A*atan2(l,w)/(l||1e-8);return [256-x*k,256-v*k,hypot(x,y,z)]});
+ for(let [ia,ib,ic,col] of s.faces){
+ let a=pr[ia],b=pr[ib],c=pr[ic],x=a[0],y=a[1],bx=b[0]-x,by=b[1]-y,cx=c[0]-x,cy=c[1]-y,det=bx*cy-cx*by;
+ if(abs(det)<1e-9||max(abs(bx),abs(by),abs(cx),abs(cy))>190)continue;
+ let i0=max(0,Math.floor(min(x,b[0],c[0]))),i1=min(N-1,max(x,b[0],c[0])),j0=max(0,Math.floor(min(y,b[1],c[1]))),j1=min(N-1,max(y,b[1],c[1]));
+ for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){
+ let dx=i+.5-x,dy=j+.5-y,u=(dx*cy-dy*cx)/det,v=(bx*dy-by*dx)/det;
+ if(u<0||v<0||u+v>1||(i-255.5)**2+(j-255.5)**2>R2)continue;
+ let n=j*N+i,d=a[2]+(b[2]-a[2])*u+(c[2]-a[2])*v;if(d<depth[n]){depth[n]=d;put(n,col)}}
+ }
+ if(state.overlay)for(let n=N;n<N*N-N;n++){
+ let m=bits[n],edge=m&~(bits[n-1]&bits[n+1]&bits[n-N]&bits[n+N]&bits[n-2]&bits[n+2]&bits[n-2*N]&bits[n+2*N]);
+ if(edge){let col=[0x1766cf,0xc62877,0x007865,0xfaac11][31-Math.clz32(edge)];put(n,col)}
+ else if(m){let tint=m===1?[54,128,250]:m===2?[251,79,170]:[255,255,255];for(let k=0;k<3;k++)pixels[n*4+k]=pixels[n*4+k]*.88+.12*tint[k]}
+ }
+ let canvas=$('fish');canvas.width=canvas.height=N;canvas.getContext('2d').putImageData(new ImageData(pixels,N,N),0,0)
+}
+function housingOutline(view){
+ const polygons=deviceFrame.polygons;
+ const coordinate=view==='side'?a=>[72+a[1],58-a[2]]:a=>[a[0],a[1]];
+ const depth=view==='side'?0:2;
+ return polygons.map(({points,colour})=>({z:points.reduce((v,p)=>v+p[depth],0)/points.length,
+  shape:'<polygon points="'+points.map(p=>coordinate(p).join(',')).join(' ')+'" fill="#'+colour.toString(16).padStart(6,'0')+'"/>'})).sort((a,b)=>a.z-b.z).map(f=>f.shape).join('')
+}
+function side(p){
+ let d=cockpit(p),z=p.z;let profile=[];for(let y=-60;y<=64;y+=.25)profile.push((y+72)+','+(58-d.top(0,y)));
+ $('side').innerHTML='<svg viewBox="0 0 150 90" xmlns="http://www.w3.org/2000/svg" style="font:5px system-ui;fill:#17364c"><path d="M12 83 L'+profile.join(' L')+' L136 83Z" fill="#526f82"/><ellipse cx="'+(72+p.head)+'" cy="'+(58-p.hz)+'" rx="16" ry="15" fill="#26455c"/><ellipse cx="'+(82+p.head)+'" cy="'+(58-p.hz)+'" rx="7" ry="9" fill="#ce9068"/><path d="M72 58V7" stroke="#77939e" stroke-dasharray="1 2" stroke-width=".6"/><circle cx="72" cy="58" r="1.6" fill="white"/>'+housingOutline('side')+'<path d="M'+(72+p.y)+' '+(56-z)+' V15" stroke="#db5f1b" stroke-width=".6"/><text x="'+(72+p.y)+'" y="12" text-anchor="middle" fill="#a4440c">Stab</text><text x="11" y="14">Pilot</text><text x="100" y="6">Flugrichtung →</text><text x="82" y="54" fill="white">Cockpit</text><text x="55" y="68" fill="white">Aufhängung</text><text x="12" y="80" fill="white">Seitenansicht</text></svg>';
+ $('pos').textContent='Quer auf dem Cockpit, '+num(p.y)+' cm vor der Aufhängung. Die Seitenansicht zeigt den Gehäuseboden und die Auflage. In der Aufsicht rechts liegt der Pilot unten.'
+}
+function camUI(){
+ let i=state.active,c=state.cams[i];$('camtitle').textContent=i<2&&state.paired?'Beide Seitenkameras':'Kamera · '+c.name;
+ $('pair').checked=state.paired;
+ let root=$('angles');root.replaceChildren();
+ $('pair').parentElement.hidden=i>=2;
+ for(let [key,name,lo,hi,desc] of i>=2?[['tip','Neigung der Mitte',-45,80,'0° senkrecht · + nach vorn · − zum Piloten']]:[['pan','Horizontalwinkel',0,180,'0° zum Piloten · 90° seitlich · 180° nach vorn'],['tip','Neigung ab Senkrechter',-90,120,'90° waagrecht · 93° bedeutet 3° nach unten']]){
+ let lb=document.createElement('label'),e=document.createElement('input');lb.innerHTML='<span class="line">'+name+'<b></b></span>';let val=lb.querySelector('b');e.type='range';e.min=lo;e.max=hi;e.value=c[key];let show=()=>val.textContent=abs(c[key])+'°'+(key==='tip'&&c[key]?(i>=2?(c[key]>0?' nach vorn':' zum Piloten'):c[key]>90?' ('+num(c[key]-90)+'° abwärts)':c[key]>0?' aussen':' innen'):'');show();e.oninput=()=>{c[key]=+e.value;show();sync();schedule()};lb.append(e);let text=document.createElement('div');text.className='mini';text.textContent=desc;lb.append(text);root.append(lb)}
+ let h=state.p.bar/2;
+ controls('camEdit',c,[['ref','Bildwinkel gilt für',[['h','Lange Seite'],['d','Diagonale'],['v','Kurze Seite']]],['ratio','Sensorformat',[['4','4 : 3'],['16','16 : 9'],['1','1 : 1']]],['twist','Drehung um die Blickachse',-90,90,1,'°'],...(i>=2?[['x','Position ab Stabmitte',-h,h,.5]]:[])]);
+ document.querySelectorAll('.shot').forEach(b=>b.classList.toggle('oncam',+b.dataset.i===i||state.paired&&i<2&&+b.dataset.i<2));
+ document.querySelectorAll('#fovs button').forEach(b=>{let n=parseInt(b.textContent);b.classList.toggle('on',c.fov===n);b.onclick=()=>{c.fov=n;sync();camUI();schedule()}})
+}
+const startConfig=JSON.stringify(state);
+$('res').onchange=e=>{state.res=+e.target.value;schedule()};
+function layout(){
+ $('res').value=state.res;
+ $('mode').value=state.mode;$('shots').replaceChildren();$('shots').classList.toggle('many',state.mode!=='2');
+ $('shots').classList.toggle('trio',state.mode==='3');$('central').hidden=state.mode==='2';let legend=[];
+ for(let i of (+state.mode===2?[1,0]:+state.mode===3?[2,1,0]:[1,0,2,3])){
+ let el=document.createElement('button'),c=state.cams[i];el.className='shot'+(i===2?' mid':'');el.dataset.i=i;
+ el.innerHTML='<strong><i style="background:'+colors[i]+'"></i>'+(i<2?'Arm '+c.name.toLowerCase():i===2?'Mitte · Kappe':c.name)+'</strong><div class="frame"><canvas id="img'+i+'"></canvas></div><span id="stat'+i+'"></span>';
+ el.onclick=()=>{state.active=i;camUI();schedule()};$('shots').append(el);legend.push('<span><b style="background:'+bright[i]+'"></b>'+c.name+'</span>')}
+ $('legend').innerHTML=legend.join('');$('toggle').textContent=state.overlay?'Felder aus':'Felder ein';
+ camUI();flightUI();mountUI();controls('geometry',state.p,[['len','A1 inkl. Tragegurt',690,840,.1],['sweep','Pfeilung',0,160],['riser','Gurtlänge',35,80,.1],['w','Aufhängeabstand',36,56],['top','Abstand Gurtenden',40,76],['width','Hüllenbreite',40,75],['sy','Schulterposition',-50,-10],['sz','Schulterhöhe',-20,30],['head','Helmposition',-60,-15],['hz','Helmhöhe',0,45]]);schedule()
+}
+let pending=false;
+function schedule(){if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;draw()})}}
+// All housing dimensions are in centimetres. Lens bases use the optical frame.
+function housingGeometry(p, cameras) {
+ const polygons = [], r=p.dia/2, flat=p.z-r, shoulder=p.bar/2-1.6*r;
+ const centreOf = pts => mul(pts.reduce(add,[0,0,0]),1/pts.length);
+ function face(points,colour){polygons.push({points,colour})}
+ function shell(points,colour){
+  // Convex envelope of a shoulder section and the inclined module base.
+  const planes=new Set();
+  for(let i=0;i<points.length;i++)for(let j=i+1;j<points.length;j++)for(let k=j+1;k<points.length;k++){
+   const a=points[i],raw=cross(sub(points[j],a),sub(points[k],a));
+   if(hypot(...raw)<1e-7) continue;
+   let n=unit(raw); const distances=points.map(pt=>dot(n,sub(pt,a)));
+   if(max(...distances)>1e-6 && min(...distances)<-1e-6)continue;
+   const ids=distances.flatMap((d,h)=>abs(d)<1e-6?[h]:[]), key=ids.join(',');
+   if(planes.has(key))continue; planes.add(key);
+   let pts=ids.map(h=>points[h]),mid=centreOf(pts);
+   const u=unit(sub(pts[0],mid)),v=cross(n,u);
+   pts.sort((a,b)=>atan2(dot(sub(a,mid),v),dot(sub(a,mid),u))-atan2(dot(sub(b,mid),v),dot(sub(b,mid),u)));
+   face(pts,colour);
+  }
+ }
+ function prism(a,b,col){face(a,col);face(b,col);a.forEach((v,i)=>{let j=(i+1)%a.length;face([v,a[j],b[j],b[i]],col)})}
+ const section=x=>[[-.78,-1],[.78,-1],[1,-.72],[1,.42],[.55,.78],[-.55,.78],[-1,.42],[-1,-.72]].map(([y,z])=>[x,p.y+y*r,p.z+z*r]);
+ prism(section(-shoulder),section(shoulder),0x708797);
+ const footprint=(width,depth,z)=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>[a*width/2,p.y+b*depth/2,z(b)]);
+ const strapWidth=2*shoulder, strapDepth=p.profile===1?min(1.5*r,p.panel*cos(p.face*D)):1.5*r;
+ prism(footprint(strapWidth,strapDepth,()=>flat-.09),footprint(strapWidth,strapDepth,()=>flat),0x24394a);
+ if(p.profile===1){
+  const contact=b=>cockpit(p).top(0,p.y+b*strapDepth/2);
+  prism(footprint(strapWidth,strapDepth,contact),footprint(strapWidth,strapDepth,()=>flat-.09),0xd49851);
+ }
+ cameras.forEach((l,i)=>{
+  const {dir,U,V,base,C}=l;
+  const onFace=(u,v,depth=0)=>add(base,add(mul(U,u),add(mul(V,v),mul(dir,depth))));
+  const width=.62*r,height=.49*r, corners=[[-1,-1],[1,-1],[1,1],[-1,1]];
+  const plate=corners.map(([u,v])=>onFace(u*width,v*height));
+  const seat=i<2?section((i===0?-1:1)*shoulder):
+   corners.map(([u,v])=>[l.anchor[0]+u*.66*r,p.y+v*.64*r,p.z+.2*r]);
+  shell([...seat,...plate],0x708797);
+  const raised=corners.map(([u,v])=>onFace(u*width,v*height,.025));
+  prism(plate,raised,0xbed0d5);
+  const front=dot(sub(C,base),dir);
+  const ring=(depth,rad)=>Array.from({length:20},(_,j)=>onFace(rad*cos(2*PI*j/20),rad*sin(2*PI*j/20),depth));
+  const rad=.37*r;
+  prism(ring(.026,rad),ring(front-.065,rad),0x203747);
+  prism(ring(front-.064,rad),ring(front-.025,rad*.83),0x455f6c);
+  prism(ring(front-.024,rad*.79),ring(front-.006,rad*.72),0x123d55);
+  face(ring(front-.005,rad*.46),0x33708a);
+ });
+ return polygons
+}
+
+let deviceOrbit={az:20,el:23},deviceFrame;
+function drawDevice(){
+ if(!deviceFrame)return;
+ const {p,polygons}=deviceFrame,canvas=$('deviceModel'),ctx=canvas.getContext('2d');
+ const W=900,H=320,az=deviceOrbit.az*D,el=deviceOrbit.el*D;
+ canvas.width=W;canvas.height=H;
+ const right=[cos(az),sin(az),0],toward=[sin(az)*cos(el),-cos(az)*cos(el),sin(el)],up=cross(toward,right);
+ const centre=[0,p.y,p.z],vertices=polygons.flatMap(f=>f.points.map(pt=>sub(pt,centre)));
+ const hor=vertices.map(v=>dot(v,right)),ver=vertices.map(v=>dot(v,up));
+ const xmin=min(...hor),xmax=max(...hor),ymin=min(...ver),ymax=max(...ver);
+ const scale=min(760/(xmax-xmin),228/(ymax-ymin),800/p.bar);
+ const offsetX=W/2-scale*(xmin+xmax)/2,offsetY=H/2+scale*(ymin+ymax)/2;
+ const view=pt=>{const v=sub(pt,centre);return [offsetX+scale*dot(v,right),offsetY-scale*dot(v,up),dot(v,toward)]};
+ const queues=polygons.map(({points,colour})=>{
+  const projected=points.map(view);
+  let n=unit(cross(sub(points[1],points[0]),sub(points[2],points[0])));
+  if(dot(n,toward)<0)n=mul(n,-1);
+  const light=.69+.36*max(0,dot(n,unit([-.35,-.62,1])));
+  const rgb=[16,8,0].map(shift=>min(255,Math.round((colour>>shift&255)*light)));
+  return {projected,z:projected.reduce((t,a)=>t+a[2],0)/projected.length,colour:'rgb('+rgb.join(',')+')'}
+ }).sort((a,b)=>a.z-b.z);
+ for(const {projected,colour} of queues){
+  ctx.beginPath();ctx.moveTo(...projected[0].slice(0,2)); for(const pt of projected.slice(1))ctx.lineTo(pt[0],pt[1]);ctx.closePath();
+  ctx.fillStyle=colour;ctx.fill();ctx.strokeStyle=colour;ctx.lineWidth=.65;ctx.stroke()
+ }
+ $('deviceCaption').textContent=(p.profile===1?'Im Cockpit · separater Ausgleichskeil (ocker)':'Auf dem Cockpit · Klett direkt am flachen Boden')+' · Stablänge '+num(p.bar)+' cm';
+}
+function deviceControls(){
+ const canvas=$('deviceModel');
+ let last;
+ canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);last=[e.clientX,e.clientY]};
+ canvas.onpointermove=e=>{if(!last)return;deviceOrbit.az+=(e.clientX-last[0])*.55;deviceOrbit.el=max(-89,min(89,deviceOrbit.el+(e.clientY-last[1])*.55));last=[e.clientX,e.clientY];drawDevice()};
+ canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=()=>{last=null};
+ for(const [id,az,el] of [['deviceIso',20,23],['deviceLeft',-58,18],['deviceRight',58,18],['deviceBase',0,-82]]){
+  $(id).onclick=()=>{deviceOrbit={az,el};drawDevice()}
+ }
+ function mount(mode){
+  state.p.profile=mode;state.p.lift=0;state.p.y=mode===1?state.p.edgeY:state.p.pad/2;
+  mountUI();schedule()
+ }
+ $('mountDirect').onclick=()=>mount(2);$('mountWedge').onclick=()=>mount(1)
+}
+
+function draw(){
+ let {p,cams,mode}=state;const r=p.dia/2,depth=.75*r,deck=cockpit(p);
+ if(p.profile===1){
+  p.y=p.edgeY-min(depth,p.panel*cos(p.face*D)/2);
+  p.z=deck.top(0,p.edgeY)+r+.12+p.lift;
+ } else {
+  p.z=deck.top(0,p.y)+r+.09+p.lift;
+ }
+ let ls=cams.slice(0,+mode).map((c,i)=>camera(c,i,p)),polygons=housingGeometry(p,ls),s=scene(p,polygons);deviceFrame={p,polygons};drawDevice();$('mountDirect').classList.toggle('on',p.profile===2);$('mountWedge').classList.toggle('on',p.profile===1);let rs=ls.map((l,i)=>render(s,l,$('img'+i)));
+ overview(s,p,ls);diagram(p,ls);side(p);
+ let cover=0,total=0,both=0;
+ for(let t of s.targets)if(t.tag===1){total+=t.area;if(rs.some(r=>r.vis.has(t)))cover+=t.area;if(rs[0].vis.has(t)&&rs[1].vis.has(t))both+=t.area}
+ let scores=[cover/total,rs[2]?rs[2].share[1]:both/total,...[2,3].map(k=>max(...rs.map(r=>r.share[k])))];
+ rs.forEach((r,i)=>{let l=ls[i];$('stat'+i).innerHTML=''+(i<2?'Arm '+r.arms[i]+' % · Hand '+pct(r.share[i+2]):'Kappe <b>'+pct(r.share[1])+'</b> · '+num(cams[i].tip)+'°');
+ const px=r.wingPx;
+ $('stat'+i).innerHTML+='<span class="pxline">Schirm <b>'+px.area.toLocaleString('de-CH')+' px</b> · '+num(100*px.fraction)+' % des Bildes</span>'+(px.area?'<span class="extent">'+px.width+' px breit · '+px.height+' px hoch</span>':'');
+ if(cockpit({...p,x:l.C[0],y:l.C[1],z:l.C[2]}).inside)s.warnings.push('Kamera '+cams[i].name+' liegt im Cockpit.');
+ for(let j=0;j<i;j++)if(hypot(...sub(l.C,ls[j].C))<.8)s.warnings.push('Zwei Linsen liegen zu dicht beieinander.')});
+ $('zenith').classList.toggle('on',cams[2].tip===0);$('lead').classList.toggle('on',cams[2].tip===10);
+ let act=ls[state.active],dim=[act.h,act.v];if(state.active<2)dim.reverse();
+ $('fovhint').textContent='Bildbreite '+num(dim[0])+'° · Höhe '+num(dim[1])+'°';
+ $('status').innerHTML=scores.map((v,i)=>'<div><small>'+['Kappe gesamt',rs[2]?'Nur Mitte':'Überlappung L/R','Linke Hand','Rechte Hand'][i]+'</small><b class="'+(i!==1&&v<.9?'warn':'')+'">'+pct(v)+'</b></div>').join('');
+ $('msg').textContent=s.warnings.join(' ')+' '+(min(scores[2],scores[3])<.2?'Mindestens eine Hand ist fast ganz aus dem Bild.':scores[0]<.9?'Ein Teil der Kappe fehlt.': rs[2]?'Die mittlere Kamera ist fest am Stab montiert. Beim Vorschuss bewegt sich die Kappe im Bild.':'Die Überlappung zeigt, wie viel der gesamten Kappe beide Seitenkameras sehen.');
+ window.metrics={pixels:rs.map(r=>r.wingPx),scores,views:rs.map(r=>[r.inframe,...r.share.slice(1),...r.arms]),warnings:s.warnings}
+}
+$('pair').onchange=()=>{state.paired=$('pair').checked;if(state.active>1)state.active=0;sync();camUI();schedule()};
+$('mode').onchange=e=>{let old=state.mode;state.mode=e.target.value;if(old==='2'||state.mode==='2'){for(let c of state.cams.slice(0,2))Object.assign(c,state.mode==='2'?{pan:80,tip:42}:{pan:65,tip:93})}state.active=0;layout()};
+for(let [id,degrees] of [['zenith',0],['lead',10]])$(id).onclick=()=>{state.cams[2].tip=degrees;state.active=2;camUI();schedule()};
+$('reset').onclick=()=>{state=JSON.parse(startConfig);layout()};
+$('toggle').onclick=()=>{state.overlay=!state.overlay;$('toggle').textContent=state.overlay?'Felder aus':'Felder ein';schedule()};
+document.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{let [lh,rh,pitch,roll]=[[30,30,0,0],[-12,-12,0,0],[-12,30,0,0],[30,30,40,0],[30,30,0,25]][+b.dataset.sc];Object.assign(state.p,{lh,rh,pitch,roll});flightUI();schedule()});
+$('save').onclick=()=>{let copy=document.documentElement.cloneNode(true);for(let id of ['shots','angles','status','camEdit','flight','mount','geometry'])copy.querySelector('#'+id).replaceChildren();copy.querySelector('#extra')?.remove();let html='<!doctype html>'+copy.outerHTML;let a=html.indexOf('/*CONFIG*/'),b=html.indexOf('/*ENDCONFIG*/');html=html.slice(0,a+10)+JSON.stringify(state)+html.slice(b);let url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));let link=document.createElement('a');link.href=url;link.download='Stabkamera-Trio-Pixel-Konfiguration.html';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
+deviceControls();layout();
+
+</script></body></html>
