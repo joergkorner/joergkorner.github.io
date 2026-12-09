@@ -11,7 +11,7 @@
 <div class="row"><h1>Stabkamera am Cockpit</h1><nav><button data-sc="0">Normalflug</button><button data-sc="1">Hände tief</button><button data-sc="2">Links tief</button><button data-sc="3">Vorschuss 40°</button><button data-sc="4">Seitlich 25°</button></nav></div>
 <article><div class="stick"><div class="pictures"><section class="dark"><div class="row"><strong>Übersicht · 220°</strong><button id="toggle">Felder aus</button></div><div class="circle"><canvas id="fish" aria-label="Virtuelles Fischauge mit Sichtfeldern"></canvas></div>
 <div class="legend" id="legend"></div><div style="text-align:center;margin-top:6px"><small>Blick zum Piloten · Hände orange</small></div></section><div id="shots"></div></div>
-<section class="device"><div class="row"><strong>Stabkamera · Gehäuse</strong><nav aria-label="Geräteansicht"><button id="deviceIso">Schrägansicht</button><button id="deviceLeft">Linkes Ende</button><button id="deviceRight">Rechtes Ende</button><button id="deviceBase">Unterseite</button></nav></div><canvas id="deviceModel" aria-label="Drehbares Gehäusemodell mit ausgerichteten Kameraflächen und flachem Boden"></canvas><footer><nav aria-label="Montageart"><button id="mountDirect">Oben mit Klett</button><button id="mountWedge">Im Cockpit mit Keil</button></nav><p id="deviceCaption"></p>Zum Drehen ziehen. Modulflächen und Objektive sind schematisch.</footer></section><section class="info"><div class="sum" id="status"></div><div id="msg" class="hint"></div></section>
+<section class="device"><div class="row"><strong>Stabkamera · Gehäuse</strong><nav aria-label="Geräteansicht"><button id="deviceIso">Schrägansicht</button><button id="devicePilot">Pilotensicht</button><button id="deviceTop">Oberseite</button><button id="deviceLeft">Linkes Ende</button><button id="deviceRight">Rechtes Ende</button><button id="deviceBase">Unterseite</button></nav></div><canvas id="deviceModel" aria-label="Drehbares Gehäuse mit Kameras, Display zum Piloten, Libelle in Flugrichtung und Handschuhtaster auf der Oberseite"></canvas><footer><nav aria-label="Montageart"><button id="mountDirect">Oben mit Klett</button><button id="mountWedge">Im Cockpit mit Keil</button></nav><p id="deviceCaption"></p>Zum Drehen ziehen. Display zum Piloten, oben Libelle in Flugrichtung und gerippter Handschuhtaster. Bauteilmasse sind Modellannahmen.</footer></section><section class="info"><div class="sum" id="status"></div><div id="msg" class="hint"></div></section>
 <section class="info lower"><div class="diag"><div id="side"></div><div><strong>Wo sitzt die Kamera?</strong><p class="hint" id="pos"></p><p class="hint">Das Kreisbild dient zur Orientierung. Die farbigen Linien zeigen die Blickwinkel. Die Einzelbilder berücksichtigen den Abstand der Linsen und Verdeckungen.</p></div></div></section></div>
 <aside><strong id="camtitle">Beide Seitenkameras</strong><label><input id="pair" type="checkbox" checked> Spiegelbildlich koppeln</label>
 <div id="angles"></div><div class="mini" id="help"></div><div class="cbtn" id="fovs"><button>80°</button><button>90°</button><button>100°</button><button>105°</button><button>115°</button></div>
@@ -366,6 +366,70 @@ function housingGeometry(p, cameras) {
  function prism(a,b,col){face(a,col);face(b,col);a.forEach((v,i)=>{let j=(i+1)%a.length;face([v,a[j],b[j],b[i]],col)})}
  const section=x=>[[-.78,-1],[.78,-1],[1,-.72],[1,.42],[.55,.78],[-.55,.78],[-1,.42],[-1,-.72]].map(([y,z])=>[x,p.y+y*r,p.z+z*r]);
  prism(section(-shoulder),section(shoulder),0x708797);
+ // The display faces the pilot (negative y). Its artwork is an example recording status.
+ const displayWidth=min(4.8,shoulder*1.55), displayHeight=min(1.48,1.02*r);
+ const screen=(u,v,depth)=>[u,p.y-r-depth,p.z-.14*r+v];
+ const roof=(x,y,height)=>[x,p.y+y,p.z+.78*r+height];
+ function rounded(width,height,radius){
+  const outline=[];
+  for(const [sx,sy,start] of [[1,1,0],[-1,1,90],[-1,-1,180],[1,-1,270]]){
+   for(let j=0;j<=4;j++){
+    const a=(start+j*22.5)*D;
+    outline.push([sx*(width/2-radius)+radius*cos(a),sy*(height/2-radius)+radius*sin(a)])
+   }
+  }
+  return outline;
+ }
+ const screenLayer=(w,h,rad,depth)=>rounded(w,h,rad).map(([u,v])=>screen(u,v,depth));
+ prism(screenLayer(displayWidth,displayHeight,.09,0),screenLayer(displayWidth,displayHeight,.09,.07),0x26303a);
+ face(screenLayer(displayWidth-.22,displayHeight-.17,.045,.078),0xd0d8c1);
+ const cell=min(displayHeight*.113,displayWidth/24);
+ const glyphs=['1110/1001/1110/1010/1001','1111/1000/1110/1000/1111','0111/1000/1000/1000/0111'];
+ glyphs.forEach((glyph,index)=>glyph.split('/').forEach((row,j)=>Array.from(row).forEach((pixel,i)=>{
+  if(pixel==='0')return;
+  let u=-displayWidth*.40+(index*5+i)*cell,v=(2.5-j)*cell;
+  face([[u,v],[u+cell,v],[u+cell,v-cell],[u,v-cell]].map(([a,b])=>screen(a,b,.082)),0x203c34);
+ })));
+ function screenRect(x,y,w,h,depth,col){
+  face([[x,y],[x+w,y],[x+w,y+h],[x,y+h]].map(([a,b])=>screen(a,b,depth)),col);
+ }
+ const bw=displayWidth*.18,bh=displayHeight*.27,bx=displayWidth*.18;
+ screenRect(bx,-bh/2,bw,bh,.082,0x30473b);screenRect(bx+bw, -bh*.24,.09,bh*.48,.082,0x30473b);
+ screenRect(bx+.045,-bh/2+.04,bw-.09,bh-.08,.084,0xd0d8c1);
+ screenRect(bx+.07,-bh/2+.065,(bw-.14)*.7,max(.03,bh-.13),.086,0x416855);
+
+ // Allocate roof space around the active optical mounts, preferring the key on the right.
+ const freeWidth=2*shoulder,keyWidth=min(2.1,freeWidth*.31),keyDepth=min(1.44,r*.99);
+ const levelDepth=min(2.3,1.08*r),levelWidth=min(.82,levelDepth*.42);
+ const central=cameras.slice(2).map(l=>[l.anchor[0]-.66*r,l.anchor[0]+.66*r]);
+ const centres=w=>Array.from({length:19},(_,i)=>-shoulder+w/2+i*(freeWidth-w)/18);
+ function overlap(x,w,a,b){return max(0,min(x+w/2,b)-max(x-w/2,a))}
+ let best=Infinity,keyX,levelX;
+ for(const k of centres(keyWidth))for(const l of centres(levelWidth)){
+  const collision=central.reduce((sum,[a,b])=>sum+overlap(k,keyWidth+.18,a,b)+overlap(l,levelWidth+.18,a,b),0)+overlap(k,keyWidth+.18,l-levelWidth/2,l+levelWidth/2);
+  const score=collision*1000+abs(k-.63*shoulder)+abs(l+.63*shoulder);
+  if(score<best){best=score;keyX=k;levelX=l}
+ }
+ const keyRing=(w,h,z)=>rounded(w,h,min(w,h)*.25).map(([x,y])=>roof(keyX+x,y,z));
+ prism(keyRing(keyWidth,keyDepth,0),keyRing(keyWidth,keyDepth,.10),0x223542);
+ prism(keyRing(keyWidth-.08,keyDepth-.06,.105),keyRing(keyWidth-.16,keyDepth-.14,.29),0xe27a35);
+ for(let j=-1;j<=1;j++){
+  const bar=rounded(keyWidth*.50,.055,.025).map(([x,y])=>roof(keyX+x,y+j*.18*keyDepth,.30));
+  face(bar,0xffa66b)
+ }
+ const levelRing=(w,h,z)=>rounded(w,h,min(w,h)*.43).map(([x,y])=>roof(levelX+x,y,z));
+ prism(levelRing(levelWidth,levelDepth,0),levelRing(levelWidth,levelDepth,.09),0x28423e);
+ const vialLength=levelDepth*.86,diameter=levelWidth*.71;
+ const vial=(along,across,z)=>roof(levelX-across,along,.10+z);
+ function barrelRing(x,rad){return Array.from({length:20},(_,i)=>vial(x,rad*cos(i*PI/10),rad*sin(i*PI/10)))}
+ prism(barrelRing(-vialLength/2,diameter/2),barrelRing(vialLength/2,diameter/2),0xb5d969);
+ for(const k of [-1,1]){
+  const x=k*vialLength*.135;
+  prism(barrelRing(x-.014,diameter*.512),barrelRing(x+.014,diameter*.512),0x305538);
+ }
+ const bubble=(a,b,z)=>Array.from({length:24},(_,i)=>vial(a*cos(i*PI/12),b*sin(i*PI/12),z));
+ face(bubble(.105*vialLength,.21*diameter,diameter*.505),0x719344);
+ face(bubble(.088*vialLength,.16*diameter,diameter*.516),0xf3f9df);
  const footprint=(width,depth,z)=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>[a*width/2,p.y+b*depth/2,z(b)]);
  const strapWidth=2*shoulder, strapDepth=p.profile===1?min(1.5*r,p.panel*cos(p.face*D)):1.5*r;
  prism(footprint(strapWidth,strapDepth,()=>flat-.09),footprint(strapWidth,strapDepth,()=>flat),0x24394a);
@@ -407,18 +471,31 @@ function drawDevice(){
  const scale=min(760/(xmax-xmin),228/(ymax-ymin),800/p.bar);
  const offsetX=W/2-scale*(xmin+xmax)/2,offsetY=H/2+scale*(ymin+ymax)/2;
  const view=pt=>{const v=sub(pt,centre);return [offsetX+scale*dot(v,right),offsetY-scale*dot(v,up),dot(v,toward)]};
- const queues=polygons.map(({points,colour})=>{
-  const projected=points.map(view);
+ const data=new Uint8ClampedArray(W*H*4),depth=new Float32Array(W*H).fill(-Infinity);
+ const sun=unit([-.35,-.62,1]);
+ for(const {points,colour} of polygons){
+  const pts=points.map(view);
   let n=unit(cross(sub(points[1],points[0]),sub(points[2],points[0])));
   if(dot(n,toward)<0)n=mul(n,-1);
-  const light=.69+.36*max(0,dot(n,unit([-.35,-.62,1])));
+  const light=.74+.30*max(0,dot(n,sun));
   const rgb=[16,8,0].map(shift=>min(255,Math.round((colour>>shift&255)*light)));
-  return {projected,z:projected.reduce((t,a)=>t+a[2],0)/projected.length,colour:'rgb('+rgb.join(',')+')'}
- }).sort((a,b)=>a.z-b.z);
- for(const {projected,colour} of queues){
-  ctx.beginPath();ctx.moveTo(...projected[0].slice(0,2)); for(const pt of projected.slice(1))ctx.lineTo(pt[0],pt[1]);ctx.closePath();
-  ctx.fillStyle=colour;ctx.fill();ctx.strokeStyle=colour;ctx.lineWidth=.65;ctx.stroke()
+  const [a]=pts;
+  for(let j=1;j<pts.length-1;j++){
+   const b=pts[j],c=pts[j+1],dx=b[0]-a[0],dy=b[1]-a[1],ex=c[0]-a[0],ey=c[1]-a[1],den=dx*ey-dy*ex;
+   if(abs(den)<1e-9)continue;
+   const x0=max(0,Math.floor(min(a[0],b[0],c[0]))),x1=min(W-1,Math.ceil(max(a[0],b[0],c[0])));
+   const y0=max(0,Math.floor(min(a[1],b[1],c[1]))),y1=min(H-1,Math.ceil(max(a[1],b[1],c[1])));
+   for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+    const vx=x+.5-a[0],vy=y+.5-a[1],u=(vx*ey-vy*ex)/den,v=(dx*vy-dy*vx)/den;
+    if(u<0||v<0||u+v>1)continue;
+    const pos=y*W+x,z=a[2]+u*(b[2]-a[2])+v*(c[2]-a[2]);
+    if(z<depth[pos])continue;
+    depth[pos]=z;
+    const q=4*pos;data[q]=rgb[0];data[q+1]=rgb[1];data[q+2]=rgb[2];data[q+3]=255;
+   }
+  }
  }
+ ctx.putImageData(new ImageData(data,W,H),0,0);
  $('deviceCaption').textContent=(p.profile===1?'Im Cockpit · separater Ausgleichskeil (ocker)':'Auf dem Cockpit · Klett direkt am flachen Boden')+' · Stablänge '+num(p.bar)+' cm';
 }
 function deviceControls(){
@@ -427,7 +504,7 @@ function deviceControls(){
  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);last=[e.clientX,e.clientY]};
  canvas.onpointermove=e=>{if(!last)return;deviceOrbit.az+=(e.clientX-last[0])*.55;deviceOrbit.el=max(-89,min(89,deviceOrbit.el+(e.clientY-last[1])*.55));last=[e.clientX,e.clientY];drawDevice()};
  canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=()=>{last=null};
- for(const [id,az,el] of [['deviceIso',20,23],['deviceLeft',-58,18],['deviceRight',58,18],['deviceBase',0,-82]]){
+ for(const [id,az,el] of [['deviceIso',20,23],['devicePilot',0,4],['deviceTop',0,89],['deviceLeft',-58,18],['deviceRight',58,18],['deviceBase',0,-82]]){
   $(id).onclick=()=>{deviceOrbit={az,el};drawDevice()}
  }
  function mount(mode){
