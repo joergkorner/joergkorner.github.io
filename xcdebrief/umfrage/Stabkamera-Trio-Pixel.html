@@ -6,8 +6,23 @@
 @media(max-width:610px){.pictures{display:block}.dark{margin-bottom:8px}.circle{max-width:315px}.sum{grid-template-columns:1fr 1fr}.diag{display:block}.frame canvas{max-height:35vh}button,select{font-size:13px}header b{font-size:18px}main{padding:10px}.shot span{font-size:11px}#shots.many canvas{max-height:30vh}.stick{display:contents}article{gap:9px}.pictures{width:100%}.info{width:100%;margin:0}.lower{order:4}aside{order:3}}
 #shots.trio .mid{grid-column:1/-1}#shots.trio .mid canvas{max-height:clamp(155px,24vh,275px)}#shots.trio .shot:not(.mid) canvas{max-height:clamp(170px,26vh,320px)}.trio .shot{padding:6px}.trio .shot strong,.trio .shot span{margin:3px 0}.trio .shot span{font-size:12px}[hidden]{display:none!important}.stick{position:static}.dark{position:sticky;top:8px}.frame{border-radius:5px;overflow:hidden}
 @media(max-width:610px){.dark{position:static}#shots.trio .mid canvas{max-height:195px}}
-#fovs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}#fovs button{padding:8px 0;font-size:13px}.shot span.pxline{color:#006b63;margin-top:5px;font-size:13px}.shot span.extent{color:#506879;font-size:12px;margin-top:1px}.device{margin:12px 0;background:#f7fafb;border:1px solid #d1dfe3;border-radius:14px;overflow:hidden}.device .row,.device footer{padding:10px 14px}.device canvas{display:block;width:100%;height:auto;max-height:280px;object-fit:contain;background:linear-gradient(160deg,#eef4f6,#e4edef);touch-action:none;cursor:grab}.device nav{gap:5px}.device footer{font-size:13px;color:#425d6c}.device footer p{margin:6px 0}.device .on{background:#006e69;color:white}.tech{margin:16px 0;padding:14px 18px;background:white;border:1px solid #ccdadf;border-radius:12px}.tech h2{font-size:19px;margin:0 0 10px}.tech h3{font-size:15px;margin:14px 0 4px}.tech details{padding:9px 0}.tech summary{cursor:pointer;font-weight:700}.tech table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}.tech td,.tech th{text-align:left;vertical-align:top;padding:7px;border-bottom:1px solid #dce5e7}.tech li{margin:5px 0}.tech p,.tech li{max-width:95ch}.device footer a,header a{color:#006c66}#boardStatus{font-weight:600}@media(max-width:560px){.tech{padding:10px}.tech td,.tech th{font-size:12px;padding:4px}}h1 .titleNote{display:block;margin-top:2px;font-size:clamp(14px,1.3vw,18px);line-height:1.3;font-weight:550;letter-spacing:normal;color:#35645f}</style></head><body><main>
-<header><b>XCDebrief</b><nav><a href="#technik">Teileliste und Anforderungen</a><select id="res" aria-label="Bildauflösung bei 4 zu 3"><option value="640">640 × 480 · HM0360</option><option value="512">512 × 384</option><option value="320">320 × 240</option></select><select id="mode" aria-label="Kamerazahl"><option value="2">2 × Hochformat</option><option value="3">3 · Kappe und Arme</option><option value="4">4 · zusätzlich Kappe und Vorschuss</option></select><button id="save">Einstellung sichern</button><button id="reset">Zurücksetzen</button></nav></header>
+#fovs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}#fovs button{padding:8px 0;font-size:13px}.shot span.pxline{color:#006b63;margin-top:5px;font-size:13px}.shot span.extent{color:#506879;font-size:12px;margin-top:1px}.device{margin:12px 0;background:#f7fafb;border:1px solid #d1dfe3;border-radius:14px;overflow:hidden}.device .row,.device footer{padding:10px 14px}.device canvas{display:block;width:100%;height:auto;max-height:280px;object-fit:contain;background:linear-gradient(160deg,#eef4f6,#e4edef);touch-action:none;cursor:grab}.device nav{gap:5px}.device footer{font-size:13px;color:#425d6c}.device footer p{margin:6px 0}.device .on{background:#006e69;color:white}.tech{margin:16px 0;padding:14px 18px;background:white;border:1px solid #ccdadf;border-radius:12px}.tech h2{font-size:19px;margin:0 0 10px}.tech h3{font-size:15px;margin:14px 0 4px}.tech details{padding:9px 0}.tech summary{cursor:pointer;font-weight:700}.tech table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}.tech td,.tech th{text-align:left;vertical-align:top;padding:7px;border-bottom:1px solid #dce5e7}.tech li{margin:5px 0}.tech p,.tech li{max-width:95ch}.device footer a,header a{color:#006c66}#boardStatus{font-weight:600}@media(max-width:560px){.tech{padding:10px}.tech td,.tech th{font-size:12px;padding:4px}}h1 .titleNote{display:block;margin-top:2px;font-size:clamp(14px,1.3vw,18px);line-height:1.3;font-weight:550;letter-spacing:normal;color:#35645f}
+#handy{margin:16px 0;padding:clamp(12px,2vw,26px);scroll-margin-top:8px}
+#handy h2{margin:0;font-size:21px}#handy>p{margin:4px 0 14px}
+.replay{max-width:850px;margin:auto;padding:clamp(10px,2vw,22px);border-radius:24px;background:#102435;color:white}
+.replay-grid{display:grid;grid-template-columns:1fr 1.85fr 1fr;gap:6px}
+.replay-grid.duo{grid-template-columns:repeat(2,1fr)}.replay-grid.quad{grid-template-columns:1fr 1.5fr 1.5fr 1fr}
+.replay figure{min-width:0;margin:0}.replay figcaption{font-size:clamp(11px,1.6vw,15px);font-weight:650;margin-bottom:5px}
+.replay canvas{width:100%;height:clamp(105px,26vw,245px);object-fit:contain;display:block;background:#081722;border-radius:6px}
+.replay-bar{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+.replay output{font:600 16px ui-monospace,monospace}.replay-bar small{color:#c3d4dc}
+.replay-track{position:relative;padding:4px 0}.replay-track input{position:relative;z-index:1;margin:0;height:26px;accent-color:#65e2c6}
+.replay-track::before{content:'';position:absolute;left:calc(8px + (100% - 16px)*.45);bottom:0;height:9px;border-left:3px solid #ffc66a}
+.replay nav{margin-top:10px;gap:6px}.replay button{background:#213c4e;color:white;border-color:#496072;min-height:40px}.replay button:disabled{opacity:.45;cursor:default}
+.replay #replayPlay{background:#71e4c9;color:#102d32;border-color:transparent}.replay #replayMark{color:#ffcf84;margin-left:auto}
+@media(max-width:500px){.replay{border-radius:14px}.replay button{font-size:12px;padding:5px 7px}.replay-grid{gap:3px}.replay #replayMark{margin-left:0}}
+</style></head><body><main>
+<header><b>XCDebrief</b><nav><a href="#handy">Handy-Wiedergabe</a><a href="#technik">Teileliste und Anforderungen</a><select id="res" aria-label="Bildauflösung bei 4 zu 3"><option value="640">640 × 480 · HM0360</option><option value="512">512 × 384</option><option value="320">320 × 240</option></select><select id="mode" aria-label="Kamerazahl"><option value="2">2 × Hochformat</option><option value="3">3 · Kappe und Arme</option><option value="4">4 · zusätzlich Kappe und Vorschuss</option></select><button id="save">Einstellung sichern</button><button id="reset">Zurücksetzen</button></nav></header>
 <div class="row"><h1>Vario mit Kappen-Video <small class="titleNote">Ab 2.0: Störungserkennung und Live-TEMP</small></h1><nav><button data-sc="0">Normalflug</button><button data-sc="1">Hände tief</button><button data-sc="2">Links tief</button><button data-sc="3">Vorschuss 40°</button><button data-sc="4">Seitlich 25°</button></nav></div>
 <article><div class="stick"><div class="pictures"><section class="dark"><div class="row"><strong>Übersicht · 220°</strong><button id="toggle">Felder aus</button></div><div class="circle"><canvas id="fish" aria-label="Virtuelles Fischauge mit Sichtfeldern"></canvas></div>
 <div class="legend" id="legend"></div><div style="text-align:center;margin-top:6px"><small>Blick zum Piloten · Hände orange</small></div></section><div id="shots"></div></div>
@@ -21,6 +36,15 @@
 <details><summary>Stab und Cockpit</summary><div id="mount"></div></details>
 <details><summary>Gurtzeug und Schirm</summary><div id="geometry"></div></details>
 </aside></article>
+<section id="handy" aria-labelledby="handyTitel">
+<h2 id="handyTitel">Handy-Wiedergabe</h2>
+<p class="hint">Simulierter 20-Sekunden-Clip mit deinen Kamerawinkeln. Um die Zeitmarke bewegt sich die Kappe nach vorn und die linke Hand geht tiefer.</p>
+<div class="replay">
+<div class="replay-grid" id="replayViews"></div>
+<div class="replay-bar"><output id="replayTime" for="replaySeek" aria-live="off"></output><small>10 Bilder/s</small></div>
+<div class="replay-track"><input id="replaySeek" type="range" min="0" max="199" step="1" value="0" aria-label="Gemeinsame Clipzeit"></div>
+<nav aria-label="Clip steuern"><button id="replayPlay">Abspielen</button><button id="replayPrev" aria-label="Ein Bild zurück">−1 Bild</button><button id="replayNext" aria-label="Ein Bild vor">+1 Bild</button><button id="replayMark" title="Ab 00:06,0 ansehen, drei Sekunden vor der Marke">Zur Marke · 00:09</button></nav>
+</div></section>
 <section class="tech" id="technik"><h2>Technik der Stabkamera</h2>
 <details id="teile"><summary>Teileliste für einen Stab</summary>
 <table><thead><tr><th>Anzahl</th><th>Baugruppe</th><th>Vorgesehen für den Prototyp</th></tr></thead><tbody>
@@ -127,15 +151,18 @@ function rig(p){
 }
 
 const cross=([a,b,c],[d,e,f])=>[b*f-c*e,c*d-a*f,a*e-b*d];
-function scene(p,devicePolygons){
+function scene(p,devicePolygons,preview=false){
 const arms=[[],[]],G=rig(p),warnings=[],verts=[],faces=[],targets=[];
 function mesh(m,n,fn,paint,tag=4){
+ // Coarser surfaces speed up the phone replay. Keep the original colour coordinates.
+ const columns=m,rows=n;
+ if(preview && tag!==1){m=min(m,16);n=min(n,12)}
  let base=verts.length;
  for(let i=0;i<=m;i++)for(let j=0;j<=n;j++){
  let a=verts.length;verts.push(fn(i/m,j/n));if(!i||!j)continue;
- let b=a-1,c=b-n-1,d=c+1,col=paint(i-1,j-1);
+ let b=a-1,c=b-n-1,d=c+1,col=paint(preview?Math.floor((i-.5)*columns/m):i-1,preview?Math.floor((j-.5)*rows/n):j-1);
  faces.push([a,b,c,col,tag],[a,c,d,col,tag]);
- if(tag<4){
+ if(tag<4&&!preview){
  let A=verts[a],B=verts[b],C=verts[c],E=verts[d],mid=mul(add(add(A,B),add(C,E)),.25),normal=mul(cross(sub(C,A),sub(E,B)),.5);
  if(tag>1){let o=[(tag===2?-1:1)*p.hx/2,p.hy,tag===2?p.lh:p.rh];if(dot(normal,sub(mid,o))<0)normal=mul(normal,-1)}
  targets.push({mid,normal,tag,area:hypot(...normal),u:(i-.5)/m})
@@ -202,7 +229,7 @@ function lens(c,p){
  let rad=unit([0,dir[1],dir[2]]);if(hypot(dir[1],dir[2])<1e-7)rad=[0,0,1];
  return {rot:c.rot,C:add([c.x,p.y,p.z],mul(rad,p.dia/2+.1)),dir,U,V,W,T,f,h:2*Math.atan(W/2/f)/D,v:2*Math.atan(T/2/f)/D}
 }
-function render(s,L,canvas){
+function render(s,L,canvas,measure=true){
  const {C,dir,U,V,W,T,f}=L;
  const pixels=new Uint8ClampedArray(W*T*4),ids=new Uint8Array(W*T),depth=new Float32Array(W*T);
  function put(i,col){let k=i*4;pixels[k]=col>>16;pixels[k+1]=col>>8&255;pixels[k+2]=col&255;pixels[k+3]=255}
@@ -235,6 +262,7 @@ function render(s,L,canvas){
  for(let y=0;y<T;y++)for(let x=0;x<W;x++)to[L.rot>0?(W-1-x)*T+y:x*T+T-1-y]=from[y*W+x];
  }
  canvas.width=portrait?T:W;canvas.height=portrait?W:T;canvas.getContext('2d').putImageData(new ImageData(display,canvas.width,canvas.height),0,0);
+ if(!measure)return;
  let total=[0,0,0,0],seen=[0,0,0,0],count=[0,0,0,0,0,0,0],vis=new Set(),inframe=0;
  let left=W,right=-1,top=T,bottom=-1;
  for(let n=0;n<ids.length;n++){
@@ -628,6 +656,7 @@ function draw(){
  $('fovhint').textContent='Bildbreite '+num(dim[0])+'° · Höhe '+num(dim[1])+'°';
  $('status').innerHTML=scores.map((v,i)=>'<div><small>'+['Kappe gesamt',rs[2]?'Nur Mitte':'Überlappung L/R','Linke Hand','Rechte Hand'][i]+'</small><b class="'+(i!==1&&v<.9?'warn':'')+'">'+pct(v)+'</b></div>').join('');
  $('msg').textContent=s.warnings.join(' ')+' '+(min(scores[2],scores[3])<.2?'Mindestens eine Hand ist fast ganz aus dem Bild.':scores[0]<.9?'Ein Teil der Kappe fehlt.': rs[2]?'Die mittlere Kamera ist fest am Stab montiert. Beim Vorschuss bewegt sich die Kappe im Bild.':'Die Überlappung zeigt, wie viel der gesamten Kappe beide Seitenkameras sehen.');
+ refreshReplay(ls,polygons);
  window.metrics={pixels:rs.map(r=>r.wingPx),scores,views:rs.map(r=>[r.inframe,...r.share.slice(1),...r.arms]),warnings:s.warnings}
 }
 $('pair').onchange=()=>{state.paired=$('pair').checked;if(state.active>1)state.active=0;sync();camUI();schedule()};
@@ -637,6 +666,75 @@ $('reset').onclick=()=>{state=JSON.parse(startConfig);layout()};
 $('toggle').onclick=()=>{state.overlay=!state.overlay;$('toggle').textContent=state.overlay?'Felder aus':'Felder ein';schedule()};
 document.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{let [lh,rh,pitch,roll]=[[30,30,0,0],[-12,-12,0,0],[-12,30,0,0],[30,30,40,0],[30,30,0,25]][+b.dataset.sc];Object.assign(state.p,{lh,rh,pitch,roll});flightUI();schedule()});
 $('save').onclick=()=>{let copy=document.documentElement.cloneNode(true);for(let id of ['shots','angles','status','camEdit','flight','mount','geometry'])copy.querySelector('#'+id).replaceChildren();copy.querySelector('#extra')?.remove();let html='<!doctype html>'+copy.outerHTML;let a=html.indexOf('/*CONFIG*/'),b=html.indexOf('/*ENDCONFIG*/');html=html.slice(0,a+10)+JSON.stringify(state)+html.slice(b);let url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));let link=document.createElement('a');link.href=url;link.download='Stabkamera-Trio-Pixel-Konfiguration.html';link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
-deviceControls();layout();
+
+const clipFps=10,clipFrames=200,markFrame=90;
+let clipFrame=0,playStart=null,playRequest=0,replaySetup=null;
+function clipTime(frame){
+ return '00:'+String(Math.floor(frame/clipFps)).padStart(2,'0')+','+(frame%clipFps);
+}
+function refreshReplay(lenses,polygons){
+ const order=lenses.length===2?[0,1]:lenses.length===3?[0,2,1]:[0,2,3,1];
+ const views=$('replayViews');
+ if(views.dataset.order!==order.join() || !replaySetup){
+  views.replaceChildren();
+  views.dataset.order=order.join();
+  views.className='replay-grid '+({2:'duo',3:'',4:'quad'}[order.length]);
+  for(const i of order){
+   const figure=document.createElement('figure'),caption=document.createElement('figcaption'),canvas=document.createElement('canvas');
+   caption.textContent=['Linke Hand','Rechte Hand','Kappe','Vorschuss'][i];
+   canvas.id='replayCam'+i;canvas.setAttribute('aria-label',caption.textContent);
+   figure.append(caption,canvas);views.append(figure);
+  }
+ }
+ replaySetup={lenses,polygons,resting:false};
+ showClipFrame(clipFrame);
+}
+function showClipFrame(frame){
+ clipFrame=max(0,min(clipFrames-1,frame));
+ const seek=$('replaySeek');
+ seek.value=clipFrame;seek.setAttribute('aria-valuetext',clipTime(clipFrame));
+ $('replayTime').textContent=clipTime(clipFrame)+' / 00:20,0';
+ $('replayPrev').disabled=clipFrame===0;$('replayNext').disabled=clipFrame===clipFrames-1;
+ if(!replaySetup)return;
+ // Relative to the flight pose selected in the simulator. All views share this timestamp.
+ const t=clipFrame/clipFps,p={...state.p};
+ function pulse(start,end){
+  if(t<=start||t>=end)return 0;
+  return sin(PI*(t-start)/(end-start))**2;
+ }
+ p.pitch=min(85,p.pitch+28*pulse(7,11));p.roll=min(55,p.roll+9*pulse(7.5,12));
+ p.lh=max(-30,p.lh-32*pulse(8.4,12.4));
+ const {lenses,polygons}=replaySetup;
+ const resting=p.pitch===state.p.pitch && p.roll===state.p.roll && p.lh===state.p.lh;
+ if(resting && replaySetup.resting)return;
+ replaySetup.resting=resting;
+ const model=scene(p,polygons,true);
+ lenses.forEach((lens,i)=>{
+  const scale=Math.min(1,320/lens.W);
+  render(model,{...lens,W:lens.W*scale,T:lens.T*scale,f:lens.f*scale},$('replayCam'+i),false);
+ });
+}
+function pauseClip(){
+ cancelAnimationFrame(playRequest);playStart=null;$('replayPlay').textContent='Abspielen';
+}
+function tickClip(now){
+ const frame=Math.floor((now-playStart)*clipFps/1000);
+ if(frame>=clipFrames){if(clipFrame!==clipFrames-1)showClipFrame(clipFrames-1);pauseClip();return}
+ if(frame!==clipFrame)showClipFrame(frame);
+ playRequest=requestAnimationFrame(tickClip);
+}
+$('replayPlay').onclick=()=>{
+ if(playStart!==null){pauseClip();return}
+ if(clipFrame===clipFrames-1)showClipFrame(0);
+ playStart=performance.now()-clipFrame*1000/clipFps;
+ $('replayPlay').textContent='Pause';playRequest=requestAnimationFrame(tickClip);
+};
+function seekClip(frame){pauseClip();showClipFrame(frame)}
+$('replaySeek').oninput=e=>seekClip(Number(e.target.value));
+$('replayPrev').onclick=()=>seekClip(clipFrame-1);
+$('replayNext').onclick=()=>seekClip(clipFrame+1);
+$('replayMark').onclick=()=>seekClip(markFrame-3*clipFps);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseClip()});
+pauseClip();deviceControls();layout();
 
 </script></body></html>
