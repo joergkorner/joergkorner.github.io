@@ -35,8 +35,8 @@
 #finishedVideo{display:block;width:100%;max-height:48vh;background:#0b1d29;margin-top:12px;border-radius:8px}
 #finishedLabel{font-size:13px;margin:6px 0}#fileActions{justify-content:flex-start;gap:12px}#replayScreen{border-radius:4px}
 @media(max-width:850px){.landing{grid-template-columns:1fr}}
-.phone-shell{container-type:inline-size;width:min(100%,1160px);margin:14px auto 0}
-#handy .phone-app{position:relative;width:100%;max-width:none;aspect-ratio:19.5/9;border:clamp(4px,.7cqw,8px) solid #0a141b;border-radius:4cqw;padding:1.5cqw 2.5cqw;margin:0;overflow:hidden;box-shadow:0 4px 13px #152c3829;font-size:1.65cqw;line-height:1.24}
+.phone-shell{position:relative;aspect-ratio:19.5/9;container-type:inline-size;width:min(100%,1160px);margin:14px auto 0}
+#handy .phone-app{position:absolute;inset:0;width:100%;height:100%;max-width:none;border:clamp(4px,.7cqw,8px) solid #0a141b;border-radius:4cqw;padding:1.5cqw 2.5cqw;margin:0;overflow:hidden;box-shadow:0 4px 13px #152c3829;font-size:1.65cqw;line-height:1.24}
 .phone-app *{box-sizing:border-box}
 .phone-page,.phone-dialog{height:100%;min-height:0;display:flex;flex-direction:column;gap:.65cqw}
 .phone-app .phone-head{padding:0 0 .55cqw;border-bottom:1px solid #38505e;flex-wrap:nowrap;gap:.7cqw;flex:none}
@@ -45,7 +45,7 @@
 .phone-app button,.phone-app select,.phone-app input[type=text],.phone-app #fileActions a{font:550 1.55cqw/1.15 system-ui;color:#f2f8fa;background:#233f50;border:1px solid #557080;border-radius:.8cqw;min-height:3.8cqw;padding:.55cqw 1.05cqw}
 .phone-app button:hover,.phone-app button:focus-visible,.phone-app a:focus-visible{border-color:#88e6cd}
 .phone-app select{margin:0;width:auto}.phone-app button[aria-pressed=true],.phone-app button.primary,.phone-app #replayPlay{background:#80e3ca;color:#102e31;border-color:transparent}
-.phone-app #replayScreen{flex:1;min-height:0;width:100%;height:0;max-height:none;object-fit:contain;background:#102435}
+.phone-app #replayScreen{min-width:0;min-height:0;width:100%;height:100%;max-height:none;object-fit:contain;background:#102435}
 .phone-app fieldset{min-width:0;border:0;padding:0;margin:0}
 .phone-app .mark-row,.phone-app .transport,.phone-app .dialog-foot{display:flex;gap:.7cqw;align-items:center;flex-wrap:nowrap}
 .phone-app .mark-row{margin:0 0 .6cqw}.mark-row strong{font-size:1.55cqw}
@@ -68,8 +68,12 @@
 .phone-app .research-pane{overflow:auto;margin:auto 0;max-width:70ch}.phone-app .research-pane p{margin:1cqw 0}
 .phone-app #researchStatus{display:block;margin-top:.8cqw;font:inherit}
 #handy .phone-app{padding:.8cqw 1.1cqw;border-radius:3cqw}
-#watchPage{gap:.35cqw}#watchPage .transport{justify-content:center;gap:.8cqw}
-#watchPage select{max-width:21%;min-width:0}#watchPage #watchMenu{width:8.8cqw}
+#watchPage{display:grid;grid-template-rows:minmax(0,1fr) max-content;gap:.45cqw}
+#flightControls{padding:0 .45cqw .4cqw}
+#watchPage .transport{justify-content:center;align-items:center;gap:.65cqw}
+#watchPage .transport button,#watchPage .transport select{display:block;flex:0 1 auto;min-width:0;max-width:100%;height:clamp(23px,3.4cqw,40px);min-height:0;margin:0;box-sizing:border-box;padding:0 .8cqw;font-size:clamp(9px,1.55cqw,18px);line-height:normal}
+
+#watchPage #watchMenu{width:max(8.8cqw,49px)}
 #watchPage #markChoices{width:18.5cqw;color:#ffe1a0}#watchPage button{white-space:nowrap}
 #handy #videoPane{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr)}
 #handy #finishedVideo{max-height:26cqw}
