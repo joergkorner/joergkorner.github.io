@@ -1,4 +1,4 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>XCDebrief · Stabkamera Trio</title>
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>XCDebrief · Vario mit Kappen-Video</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef3f4;color:#132d40;font:15px/1.42 system-ui,sans-serif}main{max-width:1540px;padding:14px 2.4%;margin:auto}header,.row,nav,.line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px}header{padding-bottom:12px;border-bottom:1px solid #c7d5d9}header b{font-size:23px;letter-spacing:-1px}h1{font-size:clamp(20px,2.2vw,31px);letter-spacing:-.8px;margin:12px 0}nav{justify-content:start}button,select{font:inherit;color:inherit;font-size:14px;font-weight:550;border:1px solid #bfced4;padding:7px 11px;border-radius:9px;background:white;cursor:pointer}button:hover,select:hover{border-color:#008175}button.on{background:#006e69;color:white;border-color:#006e69}input{accent-color:#007c74}label{display:block;font-size:14px;margin:10px 0 5px}label b{color:#00716b;font-variant-numeric:tabular-nums}input[type=range],label select{width:100%;display:block;margin:6px 0}input[type=range]{cursor:pointer}.line{font-weight:550}.hint,small{color:#526c78;font-size:13px}section,aside,.info{background:white;border-radius:16px;padding:15px}article{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;margin-top:14px;align-items:start}.pictures{display:grid;grid-template-columns:1.1fr 1.35fr;gap:10px;align-items:start}.dark{background:#102435;color:#f5f9fa;overflow:hidden;min-width:0;padding:12px}.dark small{color:#b4cbd5}.dark .row{font-size:14px}.circle{position:relative;max-width:500px;margin:6px auto}.circle canvas,.frame canvas{width:100%;height:auto;display:block}.legend{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font-size:12px}.legend b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.frame{display:flex;justify-content:center;background:#102435;align-items:center}.frame canvas{max-height:45vh;object-fit:contain}.shot{background:#fff;text-align:left;padding:8px;border:2px solid transparent;min-width:0;border-radius:13px;display:block}.shot.oncam{border-color:#007c74}.shot strong{font-size:14px;display:block;margin:0 0 7px}.shot span{display:block;font-size:13px;margin-top:6px;font-weight:500}.shot i{display:inline-block;width:11px;height:11px;margin-right:5px;border-radius:50%}#shots{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}#shots.many canvas{max-height:23vh}.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:10px}.sum div{border-left:3px solid #14857c;padding-left:10px}.sum b{display:block;font-size:clamp(18px,1.7vw,25px)}.warn{color:#a45013}.info{margin-top:10px}summary{font-weight:700;cursor:pointer}details{padding:12px 0;border-top:1px solid #dbe5e8}aside>strong{font-size:17px}#plan{margin-top:10px;background:#f2f7f8;padding:10px;border-radius:10px;font-size:12px}#plan svg{height:170px;display:block;margin:auto;width:100%}.stat{text-align:center}.stick{position:sticky;top:8px;min-width:0}.diag{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:10px}.diag svg{width:100%;max-height:182px}.diag p{margin:4px 0}#msg{margin-top:8px}.mini{font-size:12px;color:#536c7d}#toggle{font-size:12px;border:none;background:#30485a;color:white;padding:5px 8px}#flight{margin-top:5px}.cbtn{display:flex;gap:5px;margin:10px 0}.cbtn button{flex:1}.info details{border:none;padding:0}footer{margin:12px 0}
 @media(max-width:1130px){article{grid-template-columns:minmax(0,1fr) 280px}.pictures{grid-template-columns:1fr 1.2fr}.shot{padding:5px}.shot span{font-size:12px}.dark{padding:9px}.dark .row{font-size:12px}.sum small{font-size:11px}}
@@ -6,12 +6,12 @@
 @media(max-width:610px){.pictures{display:block}.dark{margin-bottom:8px}.circle{max-width:315px}.sum{grid-template-columns:1fr 1fr}.diag{display:block}.frame canvas{max-height:35vh}button,select{font-size:13px}header b{font-size:18px}main{padding:10px}.shot span{font-size:11px}#shots.many canvas{max-height:30vh}.stick{display:contents}article{gap:9px}.pictures{width:100%}.info{width:100%;margin:0}.lower{order:4}aside{order:3}}
 #shots.trio .mid{grid-column:1/-1}#shots.trio .mid canvas{max-height:clamp(155px,24vh,275px)}#shots.trio .shot:not(.mid) canvas{max-height:clamp(170px,26vh,320px)}.trio .shot{padding:6px}.trio .shot strong,.trio .shot span{margin:3px 0}.trio .shot span{font-size:12px}[hidden]{display:none!important}.stick{position:static}.dark{position:sticky;top:8px}.frame{border-radius:5px;overflow:hidden}
 @media(max-width:610px){.dark{position:static}#shots.trio .mid canvas{max-height:195px}}
-#fovs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}#fovs button{padding:8px 0;font-size:13px}.shot span.pxline{color:#006b63;margin-top:5px;font-size:13px}.shot span.extent{color:#506879;font-size:12px;margin-top:1px}.device{margin:12px 0;background:#f7fafb;border:1px solid #d1dfe3;border-radius:14px;overflow:hidden}.device .row,.device footer{padding:10px 14px}.device canvas{display:block;width:100%;height:auto;max-height:280px;object-fit:contain;background:linear-gradient(160deg,#eef4f6,#e4edef);touch-action:none;cursor:grab}.device nav{gap:5px}.device footer{font-size:13px;color:#425d6c}.device footer p{margin:6px 0}.device .on{background:#006e69;color:white}</style></head><body><main>
-<header><b>XCDebrief</b><nav><select id="res" aria-label="Bildauflösung bei 4 zu 3"><option value="640">640 × 480 · HM0360</option><option value="512">512 × 384</option><option value="320">320 × 240</option></select><select id="mode" aria-label="Kamerazahl"><option value="2">2 × Hochformat</option><option value="3">3 · Kappe und Arme</option><option value="4">4 · zusätzlich Kappe und Vorschuss</option></select><button id="save">Einstellung sichern</button><button id="reset">Zurücksetzen</button></nav></header>
-<div class="row"><h1>Stabkamera am Cockpit</h1><nav><button data-sc="0">Normalflug</button><button data-sc="1">Hände tief</button><button data-sc="2">Links tief</button><button data-sc="3">Vorschuss 40°</button><button data-sc="4">Seitlich 25°</button></nav></div>
+#fovs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}#fovs button{padding:8px 0;font-size:13px}.shot span.pxline{color:#006b63;margin-top:5px;font-size:13px}.shot span.extent{color:#506879;font-size:12px;margin-top:1px}.device{margin:12px 0;background:#f7fafb;border:1px solid #d1dfe3;border-radius:14px;overflow:hidden}.device .row,.device footer{padding:10px 14px}.device canvas{display:block;width:100%;height:auto;max-height:280px;object-fit:contain;background:linear-gradient(160deg,#eef4f6,#e4edef);touch-action:none;cursor:grab}.device nav{gap:5px}.device footer{font-size:13px;color:#425d6c}.device footer p{margin:6px 0}.device .on{background:#006e69;color:white}.tech{margin:16px 0;padding:14px 18px;background:white;border:1px solid #ccdadf;border-radius:12px}.tech h2{font-size:19px;margin:0 0 10px}.tech h3{font-size:15px;margin:14px 0 4px}.tech details{padding:9px 0}.tech summary{cursor:pointer;font-weight:700}.tech table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}.tech td,.tech th{text-align:left;vertical-align:top;padding:7px;border-bottom:1px solid #dce5e7}.tech li{margin:5px 0}.tech p,.tech li{max-width:95ch}.device footer a,header a{color:#006c66}#boardStatus{font-weight:600}@media(max-width:560px){.tech{padding:10px}.tech td,.tech th{font-size:12px;padding:4px}}h1 .titleNote{display:block;margin-top:2px;font-size:clamp(14px,1.3vw,18px);line-height:1.3;font-weight:550;letter-spacing:normal;color:#35645f}</style></head><body><main>
+<header><b>XCDebrief</b><nav><a href="#technik">Teileliste und Anforderungen</a><select id="res" aria-label="Bildauflösung bei 4 zu 3"><option value="640">640 × 480 · HM0360</option><option value="512">512 × 384</option><option value="320">320 × 240</option></select><select id="mode" aria-label="Kamerazahl"><option value="2">2 × Hochformat</option><option value="3">3 · Kappe und Arme</option><option value="4">4 · zusätzlich Kappe und Vorschuss</option></select><button id="save">Einstellung sichern</button><button id="reset">Zurücksetzen</button></nav></header>
+<div class="row"><h1>Vario mit Kappen-Video <small class="titleNote">Ab 2.0: Störungserkennung und Live-TEMP</small></h1><nav><button data-sc="0">Normalflug</button><button data-sc="1">Hände tief</button><button data-sc="2">Links tief</button><button data-sc="3">Vorschuss 40°</button><button data-sc="4">Seitlich 25°</button></nav></div>
 <article><div class="stick"><div class="pictures"><section class="dark"><div class="row"><strong>Übersicht · 220°</strong><button id="toggle">Felder aus</button></div><div class="circle"><canvas id="fish" aria-label="Virtuelles Fischauge mit Sichtfeldern"></canvas></div>
 <div class="legend" id="legend"></div><div style="text-align:center;margin-top:6px"><small>Blick zum Piloten · Hände orange</small></div></section><div id="shots"></div></div>
-<section class="device"><div class="row"><strong>Stabkamera · Gehäuse</strong><nav aria-label="Geräteansicht"><button id="deviceIso">Schrägansicht</button><button id="devicePilot">Pilotensicht</button><button id="deviceTop">Oberseite</button><button id="deviceLeft">Linkes Ende</button><button id="deviceRight">Rechtes Ende</button><button id="deviceBase">Unterseite</button></nav></div><canvas id="deviceModel" aria-label="Drehbares Gehäuse mit Kameras, Display zum Piloten, Libelle in Flugrichtung und Handschuhtaster auf der Oberseite"></canvas><footer><nav aria-label="Montageart"><button id="mountDirect">Oben mit Klett</button><button id="mountWedge">Im Cockpit mit Keil</button></nav><p id="deviceCaption"></p>Zum Drehen ziehen. Display zum Piloten, oben Libelle in Flugrichtung und gerippter Handschuhtaster. Bauteilmasse sind Modellannahmen.</footer></section><section class="info"><div class="sum" id="status"></div><div id="msg" class="hint"></div></section>
+<section class="device"><div class="row"><strong>Stabkamera · Gehäuse</strong><nav aria-label="Geräteansicht"><button id="deviceIso">Schrägansicht</button><button id="devicePilot">Pilotensicht</button><button id="deviceTop">Oberseite</button><button id="deviceLeft">Linkes Ende</button><button id="deviceRight">Rechtes Ende</button><button id="deviceSensor">Sensoröffnung</button><button id="devicePCB">PCB innen</button><button id="deviceBase">Unterseite</button></nav></div><canvas id="deviceModel" aria-label="Drehbares Gehäuse mit Kameras, Display zum Piloten, Libelle in Flugrichtung und Handschuhtaster auf der Oberseite"></canvas><footer><nav aria-label="Montageart"><button id="mountDirect">Oben mit Klett</button><button id="mountWedge">Im Cockpit mit Keil</button></nav><p id="deviceCaption"></p><p id="boardStatus" aria-live="polite"></p>Zum Drehen ziehen. Display zum Piloten, oben Libelle in Flugrichtung und gerippter Handschuhtaster. Bauteilmasse sind Modellannahmen.</footer></section><section class="info"><div class="sum" id="status"></div><div id="msg" class="hint"></div></section>
 <section class="info lower"><div class="diag"><div id="side"></div><div><strong>Wo sitzt die Kamera?</strong><p class="hint" id="pos"></p><p class="hint">Das Kreisbild dient zur Orientierung. Die farbigen Linien zeigen die Blickwinkel. Die Einzelbilder berücksichtigen den Abstand der Linsen und Verdeckungen.</p></div></div></section></div>
 <aside><strong id="camtitle">Beide Seitenkameras</strong><label><input id="pair" type="checkbox" checked> Spiegelbildlich koppeln</label>
 <div id="angles"></div><div class="mini" id="help"></div><div class="cbtn" id="fovs"><button>80°</button><button>90°</button><button>100°</button><button>105°</button><button>115°</button></div>
@@ -21,6 +21,38 @@
 <details><summary>Stab und Cockpit</summary><div id="mount"></div></details>
 <details><summary>Gurtzeug und Schirm</summary><div id="geometry"></div></details>
 </aside></article>
+<section class="tech" id="technik"><h2>Technik der Stabkamera</h2>
+<details id="teile"><summary>Teileliste für einen Stab</summary>
+<table><thead><tr><th>Anzahl</th><th>Baugruppe</th><th>Vorgesehen für den Prototyp</th></tr></thead><tbody>
+<tr><td>3</td><td>Kameramodule</td><td>Himax HM0360. Vergleich zweier kompletter Stäbe mit je drei HM0360-AWA (Farbe) bzw. drei HM0360-MWA (Mono). Eine Kamera zur Kappe, zwei hochkant zu den Händen.</td></tr>
+<tr><td>3 Sätze</td><td>Optik und Anschluss</td><td>SincereFirst nennt 133° diagonal, 112° horizontal, 90° vertikal, ca. 15 % Verzeichnung und ca. 5 mm Höhe. Gleiche Optik und fester IR-Sperrfilter für beide Varianten für den Vergleich vorgesehen. Modulmasse, Bildwinkel am HM0360, Flexkabel, Gegenstecker und Pinbelegung bestätigen. Die Sichtfelder im Player folgen den eingestellten Winkeln.</td></tr>
+<tr><td>1 Satz</td><td>Bildverarbeitung</td><td>Alif Ensemble E4 (AE402FA0E5597LE0), Hardware-JPEG, Kameraumschalter für die Handkameras, getrennt steuerbare Versorgungen und Puffer für den Vorlauf.</td></tr>
+<tr><td>Je 1</td><td>Flugsensoren</td><td>Bosch BMI270 (Beschleunigung und Drehrate), BMP581 (Luftdruck), Sensirion SHT45 (Temperatur und Feuchte), u-blox MAX-M10S mit GNSS-Antenne. Eigener, vor Staudruck geschützter Druckzugang für den BMP581.</td></tr>
+<tr><td>1 Satz</td><td>Strom und Daten</td><td>Akku (Rechenbeispiel 1’000 mAh), Laderegler, Spannungswandler, USB-C und microSD-Sockel. Auslegung für eine vom Piloten eingesetzte 32-GB-Karte.</td></tr>
+<tr><td>1 Satz</td><td>Bedienung und Montage</td><td>Sonnenlesbares Display zum Piloten, grosser Taster für Winterhandschuhe, Libelle in Flugrichtung, Gehäuse mit flachem Boden, Klett und je nach Cockpit ein separater Ausgleichskeil.</td></tr>
+<tr><td>1 Satz</td><td>Vario und Funk</td><td>Summer und BLE-Modul ab V1.0 bestücken. Antennenfreiraum, Datenleitungen und schaltbare Funkversorgung vorsehen. Für spätere IGC-Signaturen internen Speicher und geschützte Schlüsselablage vorbereiten.</td></tr>
+</tbody></table></details>
+<details id="anforderungen"><summary>Anforderungen · Versionen 1 bis 3</summary>
+<h3>1.0 · Vario und Daueraufzeichnung</h3><ul>
+<li><b>Akustisches Vario.</b> Aus dem Luftdruck die Steigrate berechnen und über den Summer hörbar machen. Das Vario funktioniert während der gesamten Flugaufzeichnung unabhängig vom Handy.</li>
+<li><b>Kameras.</b> Je 10 Bilder/s. Profil A mit 320 × 240 auf allen drei Kameras. Profil B mit 640 × 480 auf der Kappenkamera und 320 × 240 auf den Handkameras.</li>
+<li><b>Flugdaten.</b> Sechsachsige IMU mit Bewegungsweckfunktion und 100 Hz je Achse, Baro 50 Hz, Temperatur und Feuchte je 1 Hz. GNSS mit 1 Hz einschliesslich Geschwindigkeit, Genauigkeit und Satellitenzahl. GNSS-Zeit für alle Bilder und Messwerte. Aus Druck, Temperatur und Feuchte auf der SD-Karte lässt sich nach dem Flug am Mac ein Temperatur- und Taupunktprofil über der Höhe zeichnen.</li>
+<li><b>Präzision.</b> Alle Sensormesswerte einschliesslich GNSS ungerundet und ohne abgeschnittene Stellen speichern. Jeder Rohwert muss sich aus dem dokumentierten Textformat exakt wiederherstellen lassen.</li>
+<li><b>Speicherung.</b> Wechselkarte mit exFAT. Ein Ordner pro Flug, benannt nach Datum und Startzeit. Ein unkomprimiertes ZIP je Minute mit Geräte-ID und Startzeit im Namen. Vier lückenlose 15-s-Pakete mit Zeitstempeln und Prüfsummen. JPEGs unverändert übernehmen.</li>
+<li><b>Bedienung.</b> Langer Tastendruck schaltet ein/aus. Kurzer Druck wählt das nächste Profil der per Update änderbaren Liste. Nach 10 s ohne Tastendruck startet die Aufnahme. Kurze Tastendrücke während der Aufnahme ignorieren.</li>
+<li><b>Anzeige.</b> Profil, Aufnahme, GNSS, Fehler sowie getrennte Reststunden für Akku und Karte. Aktualisierung bei Änderungen. Sonnenlesbar und bei −10 °C funktionsfähig.</li>
+<li><b>USB-C und Funk.</b> Laden auch am geeigneten Smartphone, Firmware-Update über USB-C. Karte am Handy und Laptop als Standardlaufwerk ohne Zusatzsoftware. Autonomer Betrieb ohne WLAN und Mobilfunk. Das BLE-Modul ist bestückt und bleibt bei der Daueraufzeichnung in V1.0 ausgeschaltet.</li>
+<li><b>Laufzeit.</b> Profil B mit allen Sensoren mindestens 15 h bei 8 °C und 9 h bei 0 °C. Einsatz von −10 bis +35 °C. Laufzeit und Leistung für beide Profile getrennt nachweisen.</li></ul>
+<h3>2.0 · Störungserkennung und Live-TEMP</h3><p>Die IMU steuert Start und Stopp. Alle Kameras sind einzeln steuerbar. Unser Modell prüft einen Auslöser lokal. Bei Bestätigung Bilder und synchrone Flugdaten ab 5 s vor dem Auslöser und für rund 60 s danach sichern.</p>
+<p>Für Live-TEMP überträgt der Stab während des gesamten Flugs auf Wunsch Druck, Temperatur und Feuchte mit Zeitstempel per BLE. Die Handy-App zeichnet daraus Temperatur und Taupunkt über der Höhe. Vario und Aufzeichnung laufen auch bei getrennter Funkverbindung weiter.</p>
+<h3>3.0 · IGC</h3><p>IGC-Dateien mit und ohne Signatur ausgeben. Für signierte Dateien internen Speicher und geschützte Schlüssel verwenden. CIVL-Anerkennung separat anstreben.</p>
+<h3>Software und Übergabe</h3><p>SDK und Root-Zugriff oder gleichwertiger Vollzugriff für eigene Modelle auf Entwicklungsgeräten. Modellformate und geschlossene Teile vor Vertrag offenlegen. Seriengeräte akzeptieren nur von uns signierte Firmware. Schlüssel und Verteilung der Updates liegen bei uns. Den gesamten für uns entwickelten Firmware-Quellcode übergeben oder treuhänderisch hinterlegen.</p>
+<p>Der Hersteller nennt Plattform, Gewicht samt Akku, werkseitige Bestückung, spätere Firmware-Optionen, Leistungsaufnahme je Profil mit und ohne Analyse, Lieferfrist für Muster, CE-Konformität, Garantie und Zahlungsbedingungen. Messwerte und Schätzungen kennzeichnen.</p></details>
+<details id="einbau"><summary>PCB-Fläche und Luftführung</summary>
+<p><b>Hauptplatine mit 80 × 18 × 1 mm (14,4 cm²).</b> Die fünf farbigen Zonen der Innenansicht reservieren entlang der Platine 18 mm für den Alif, 18 mm für GNSS/IMU/Baro, 14 mm für Kartenanschluss und USB-C, 14 mm für Versorgung und Kameraanschlüsse sowie 12 mm für BLE und Ausbaureserve. Zusammen 76 mm plus je 2 mm Rand. Die Flächen dienen zur ersten Platzabschätzung.</p>
+<p><b>SHT45 auf einer separaten Sensorplatine (8 × 6 mm).</b> Drei seitliche Schlitze unter einer vorstehenden Lippe verbinden die Aussenluft mit einer kleinen Kammer am linken Stabende. Der Sensor sitzt hinter den Schlitzen. Ein schmaler Flexanschluss zur Hauptplatine soll den Wärmeeintrag begrenzen. Lage und Öffnungen bei realer Anströmung, Sonne und Cockpitabdeckung testen.</p>
+<p>Die Prüfung verwendet den geraden Gehäuseabschnitt mit 1,2 mm angenommener Wandstärke und 12 mm Längenreserve für die Sensorkammer. Akku, Antennenfreiraum, Displayrückseite, Flex-Biegeradien und bestückte Bauhöhen benötigen eine eigene dreidimensionale Einbauprüfung.</p></details></section>
+
 <footer class="hint"><details><summary>Modell und Grenzen</summary><p>Beim Wechsel zwischen zwei und drei Kameras werden die Seitenwinkel auf die jeweilige Voreinstellung gesetzt. Die Übersicht ist eine virtuelle, äquidistante 220°-Projektion aus der Stabmitte, 5 cm über der Achse, um 45° zum Piloten geneigt. Sie ist keine weitere Kamera. Die Feldgrenzen zeigen Richtungen für weit entfernte Objekte. Bei nahen Armen zählt das jeweilige Einzelbild.</p><p>Die Einzelbilder verwenden eine perspektivische Projektion ohne Linsenverzeichnung. Die Pixelzahl zählt die sichtbaren Bildpunkte der Kappe nach allen Verdeckungen. Breite und Höhe geben den Abstand zwischen den äussersten sichtbaren Schirmpixeln einschliesslich der Randpixel an. Die Prozentangabe beim Pixelwert bezieht sich auf das gesamte Einzelbild. Die Auflösungsauswahl oben gilt für 4:3. Bei anderen Formaten bleibt die lange Seite gleich. Der Bildwinkel gilt für die lange Seite, wahlweise für die Diagonale oder die kurze Seite. Je nach Objektiv müssen diese Werte mit einem Testbild kalibriert werden.</p><p>Modell der Zeolite 2 GT ML mit 12,60 m ausgelegter und 9,90 m projizierter Spannweite. Die gewölbte Kappe pendelt starr. Die Armsegmente sind 32 und 35 cm lang. Die Höhen beziehen sich auf die Aufhängung. Die Armzahl schätzt den sichtbaren Anteil entlang der Armmitte, die Handzahl den sichtbaren Raumwinkel der Hand. Kappenanteile beziehen sich auf Tuchfläche. Gemeinsam sichtbare Fläche wird nur einmal gezählt. Alle Angaben sind geometrische Näherungen. Eine sichtbare Kappe kann an der Spitze angeschnitten sein.</p></details></footer></main>
 
 <script>
@@ -365,7 +397,31 @@ function housingGeometry(p, cameras) {
  }
  function prism(a,b,col){face(a,col);face(b,col);a.forEach((v,i)=>{let j=(i+1)%a.length;face([v,a[j],b[j],b[i]],col)})}
  const section=x=>[[-.78,-1],[.78,-1],[1,-.72],[1,.42],[.55,.78],[-.55,.78],[-1,.42],[-1,-.72]].map(([y,z])=>[x,p.y+y*r,p.z+z*r]);
- prism(section(-shoulder),section(shoulder),0x708797);
+ const sectionL=section(-shoulder),sectionR=section(shoulder);
+ face(sectionL,0x708797);face(sectionR,0x708797);
+ for(let i=0;i<sectionL.length;i++){
+  if(i===2)continue; // +y wall is constructed around the air slots below.
+  const j=(i+1)%sectionL.length;face([sectionL[i],sectionL[j],sectionR[j],sectionR[i]],0x708797);
+ }
+ const ventX=-shoulder+.55, ventHalf=min(.40,shoulder*.18);
+ const wall=(a,b,z0,z1,inset=0,colour=0x708797)=>face([[a,p.y+r-inset,z0],[b,p.y+r-inset,z0],[b,p.y+r-inset,z1],[a,p.y+r-inset,z1]],colour);
+ const wallLow=p.z-.72*r,wallHigh=p.z+.42*r,slotLeft=ventX-ventHalf,slotRight=ventX+ventHalf;
+ wall(-shoulder,slotLeft,wallLow,wallHigh);wall(slotRight,shoulder,wallLow,wallHigh);
+ let lastZ=wallLow;
+ for(let i=0;i<3;i++){
+  const z0=p.z+r*(-.38+.23*i),z1=z0+.12*r;
+  wall(slotLeft,slotRight,lastZ,z0);
+  const opening=[[slotLeft,p.y+r,z0],[slotRight,p.y+r,z0],[slotRight,p.y+r,z1],[slotLeft,p.y+r,z1]];
+  const inner=opening.map(v=>add(v,[0,-.12,0]));
+  for(let k=0;k<4;k++){let j=(k+1)%4;face([opening[k],opening[j],inner[j],inner[k]],0x354957)}
+  lastZ=z1;
+ }
+ wall(slotLeft,slotRight,lastZ,wallHigh);
+ wall(slotLeft-.02,slotRight+.02,wallLow,wallHigh,.95,0x203541);
+ const hoodZ=p.z+.30*r;
+ const lip=(z,reach)=>[[-1,0],[1,0],[1,reach],[-1,reach]].map(([s,y])=>[ventX+s*(ventHalf+.10),p.y+r+y,z-y*.24]);
+ prism(lip(hoodZ,.23),lip(hoodZ+.07,.23),0x537481);
+
  // The display faces the pilot (negative y). Its artwork is an example recording status.
  const displayWidth=min(4.8,shoulder*1.55), displayHeight=min(1.48,1.02*r);
  const screen=(u,v,depth)=>[u,p.y-r-depth,p.z-.14*r+v];
@@ -458,10 +514,39 @@ function housingGeometry(p, cameras) {
  return polygons
 }
 
+function boardPlan(p){
+ const shoulder=p.bar/2-1.6*p.dia/2,wall=.12,chamber=1.2;
+ const left=-shoulder+wall+chamber,right=shoulder-wall;
+ const width=p.dia-2*wall, length=right-left;
+ return {length,width,centre:(left+right)/2,fit:length>=8&&width>=1.8,
+         sensorX:-shoulder+.55};
+}
+function boardGeometry(p,plan){
+ const polygons=[],floor=p.z-p.dia*.25;
+ function block(x,y,z,len,w,h,colour){
+  const ring=level=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>[x+a*len/2,y+b*w/2,level]);
+  const bottom=ring(z),top=ring(z+h);
+  polygons.push({points:top,colour},{points:bottom,colour});
+  top.forEach((pt,i)=>{const j=(i+1)%4;polygons.push({points:[pt,top[j],bottom[j],bottom[i]],colour})});
+ }
+ block(plan.centre,p.y,floor,8,1.8,.10,0x318377);
+ let x=plan.centre-3.8;
+ for(const [len,colour] of [[1.8,0x324654],[1.8,0x8c9ba0],[1.4,0x48849a],[1.4,0xbd9457],[1.2,0x855d86]]){
+  block(x+len/2,p.y,floor+.101,len-.06,1.50,.075,colour);x+=len;
+ }
+ const sensorY=p.y+p.dia/2-.49;
+ block(plan.sensorX,sensorY,p.z-.26,.8,.60,.08,0x397f68);
+ block(plan.sensorX,sensorY+.12,p.z-.179,.20,.20,.06,0xb4bfc2);
+ return polygons;
+}
+
+let inspection="outer";
 let deviceOrbit={az:20,el:23},deviceFrame;
 function drawDevice(){
  if(!deviceFrame)return;
- const {p,polygons}=deviceFrame,canvas=$('deviceModel'),ctx=canvas.getContext('2d');
+ const {p}=deviceFrame,plan=boardPlan(p),inside=inspection==='pcb';
+ const outer=deviceFrame.polygons,polygons=inside?outer.concat(boardGeometry(p,plan)):outer;
+ const canvas=$('deviceModel'),ctx=canvas.getContext('2d');
  const W=900,H=320,az=deviceOrbit.az*D,el=deviceOrbit.el*D;
  canvas.width=W;canvas.height=H;
  const right=[cos(az),sin(az),0],toward=[sin(az)*cos(el),-cos(az)*cos(el),sin(el)],up=cross(toward,right);
@@ -473,7 +558,8 @@ function drawDevice(){
  const view=pt=>{const v=sub(pt,centre);return [offsetX+scale*dot(v,right),offsetY-scale*dot(v,up),dot(v,toward)]};
  const data=new Uint8ClampedArray(W*H*4),depth=new Float32Array(W*H).fill(-Infinity);
  const sun=unit([-.35,-.62,1]);
- for(const {points,colour} of polygons){
+ for(const [index,{points,colour}] of polygons.entries()){
+  const cutShell=inside && index<outer.length;
   const pts=points.map(view);
   let n=unit(cross(sub(points[1],points[0]),sub(points[2],points[0])));
   if(dot(n,toward)<0)n=mul(n,-1);
@@ -488,8 +574,9 @@ function drawDevice(){
    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
     const vx=x+.5-a[0],vy=y+.5-a[1],u=(vx*ey-vy*ex)/den,v=(dx*vy-dy*vx)/den;
     if(u<0||v<0||u+v>1)continue;
+    if(cutShell && points[0][2]+u*(points[j][2]-points[0][2])+v*(points[j+1][2]-points[0][2])>p.z-p.dia*.26)continue;
     const pos=y*W+x,z=a[2]+u*(b[2]-a[2])+v*(c[2]-a[2]);
-    if(z<depth[pos])continue;
+    if(z<depth[pos]-1e-5)continue;
     depth[pos]=z;
     const q=4*pos;data[q]=rgb[0];data[q+1]=rgb[1];data[q+2]=rgb[2];data[q+3]=255;
    }
@@ -497,6 +584,10 @@ function drawDevice(){
  }
  ctx.putImageData(new ImageData(data,W,H),0,0);
  $('deviceCaption').textContent=(p.profile===1?'Im Cockpit · separater Ausgleichskeil (ocker)':'Auf dem Cockpit · Klett direkt am flachen Boden')+' · Stablänge '+num(p.bar)+' cm';
+ const status=$('boardStatus');
+ status.hidden=inspection==='outer';
+ status.textContent=inside?('Hauptplatine 80 × 18 mm · nutzbar '+num(10*plan.length)+' × '+num(10*plan.width)+' mm · '+(plan.fit?'Grundfläche passt':'Grundfläche zu klein')+' · Sensorplatine 8 × 6 mm. Zonen von links nach rechts: Alif, Flugsensoren mit GNSS, USB/Karte, Versorgung/Kameras, BLE und Ausbaureserve.'):inspection==='sensor'?'SHT45 · drei Luftschlitze unter der Abdeckung am linken Stabende.':'';
+
 }
 function deviceControls(){
  const canvas=$('deviceModel');
@@ -504,8 +595,8 @@ function deviceControls(){
  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);last=[e.clientX,e.clientY]};
  canvas.onpointermove=e=>{if(!last)return;deviceOrbit.az+=(e.clientX-last[0])*.55;deviceOrbit.el=max(-89,min(89,deviceOrbit.el+(e.clientY-last[1])*.55));last=[e.clientX,e.clientY];drawDevice()};
  canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=()=>{last=null};
- for(const [id,az,el] of [['deviceIso',20,23],['devicePilot',0,4],['deviceTop',0,89],['deviceLeft',-58,18],['deviceRight',58,18],['deviceBase',0,-82]]){
-  $(id).onclick=()=>{deviceOrbit={az,el};drawDevice()}
+ for(const [id,az,el] of [['deviceIso',20,23],['devicePilot',0,4],['deviceTop',0,89],['deviceLeft',-58,18],['deviceRight',58,18],['deviceBase',0,-82],['deviceSensor',-155,10],['devicePCB',4,78]]){
+  $(id).onclick=()=>{inspection=id==='devicePCB'?'pcb':id==='deviceSensor'?'sensor':'outer';deviceOrbit={az,el};drawDevice()}
  }
  function mount(mode){
   state.p.profile=mode;state.p.lift=0;state.p.y=mode===1?state.p.edgeY:state.p.pad/2;
