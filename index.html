@@ -254,6 +254,21 @@ h2{
 }
 .about p{font-size:19px; line-height:1.55; color:var(--text-2); max-width:62ch}
 .about p strong{color:var(--text); font-weight:600}
+/* ---------- press: In den Medien ---------- */
+.press{max-width:760px; background:var(--card); border:1px solid var(--card-line); border-radius:16px; box-shadow:var(--shadow); padding:6px 18px}
+.press a.row{display:grid; grid-template-columns:86px 136px 1fr auto; align-items:center; gap:12px; padding:14px 0; border-top:1px solid var(--line); color:var(--text); text-decoration:none; font-size:16px; line-height:1.35; letter-spacing:-.01em}
+.press a.row:first-child{border-top:0}
+.press a.row:hover .t{color:var(--blue)}
+.press a.row:hover .arr{transform:translateX(3px)}
+.press .d{font-size:13px; color:var(--text-3); font-variant-numeric:tabular-nums; white-space:nowrap}
+.press .chip{white-space:nowrap; text-align:center}
+.press .t{min-width:0}
+.press .t small{display:block; font-size:13.5px; color:var(--text-2); margin-top:2px}
+.press .arr{color:var(--text-3); transition:transform .15s}
+@media (max-width:600px){
+  .press a.row{grid-template-columns:auto 1fr auto; grid-template-areas:"d chip arr" "t t t"; row-gap:5px}
+  .press .d{grid-area:d} .press .chip{grid-area:chip; justify-self:start} .press .arr{grid-area:arr} .press .t{grid-area:t}
+}
 footer{padding:44px 0 60px; border-top:1px solid var(--line); background:var(--bg)}
 footer .wrap{display:flex; flex-wrap:wrap; gap:10px 26px; align-items:center}
 footer p{margin:0; font-size:13px; color:var(--text-3)}
@@ -275,6 +290,7 @@ html.de [data-lang="en"]{display:none !important}
       <a href="#tools"><span data-lang="en">Tools</span><span data-lang="de">Tools</span></a>
       <a href="#planner"><span data-lang="en">Projects</span><span data-lang="de">Projekte</span></a>
       <a href="#labs"><span data-lang="en">Experiments</span><span data-lang="de">Experimente</span></a>
+      <a href="#press"><span data-lang="en">Press</span><span data-lang="de">Medien</span></a>
       </div>
       <button class="langbtn" id="lang" type="button" aria-label="Language"><span data-lang="en">DE</span><span data-lang="de">EN</span></button>
     </div>
@@ -761,6 +777,20 @@ html.de [data-lang="en"]{display:none !important}
         </p>
         <div class="links"><a href="https://joerxc.org/inflight1"><span data-lang="en">Open</span><span data-lang="de">Öffnen</span></a></div>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- PRESS -->
+<section class="band alt" id="press">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker"><span data-lang="en">Press</span><span data-lang="de">In den Medien</span></p>
+      <h2><span data-lang="en">What others wrote and said</span><span data-lang="de">Was andere darüber berichten</span></h2>
+    </div>
+    <div class="press">
+      <a class="row" href="https://lu-glidz.blogspot.com/2026/10/podz-glidz-197-der-forscher-jorg-korner.html"><span class="d">06.11.2026</span><span class="chip"><span data-lang="de">Lu-Glidz · Podcast</span><span data-lang="en">Lu-Glidz · podcast</span></span><span class="t">Podz-Glidz 197: Der Forscher, Jörg Korner<small><span data-lang="de">Ein Gespräch über joerxc.org und die Zukunft des Gleitschirmfliegens, auf Deutsch.</span><span data-lang="en">A conversation about joerxc.org and the future of paragliding, in German.</span></small></span><span class="arr">→</span></a>
+      <a class="row" href="https://xcmag.com/fly-better/weather/weather-the-invisible-railway/"><span class="d">07.09.2026</span><span class="chip">XC Magazine</span><span class="t">Weather: The Invisible Railway<small><span data-lang="de">Ed Ewing über den Dryline-Artikel, auf Englisch.</span><span data-lang="en">Ed Ewing on the dryline article.</span></small></span><span class="arr">→</span></a>
     </div>
   </div>
 </section>
